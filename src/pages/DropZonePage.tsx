@@ -115,12 +115,12 @@ export const DropZonePage: React.FC = () => {
           Dropzone File Sharing
         </h1>
         <p className="text-xs text-ink-secondary mt-0.5">
-          AirDrop & iCloud Drive inspired document vault backed by Firebase Storage or local persistence.
+          Cloud document vault backed by Firebase Storage and local persistence.
         </p>
       </div>
 
       {!isFirebaseConfigured && (
-        <div className="p-3.5 bg-status-warning/10 border border-status-warning/30 rounded-[12px] text-status-warning text-xs flex items-center space-x-2.5">
+        <div className="p-3.5 bg-status-warning/10 border border-status-warning/30 rounded-md text-status-warning text-xs flex items-center space-x-2.5">
           <AlertCircle className="w-4 h-4 flex-shrink-0" />
           <span className="font-medium text-[12px]">
             Firebase Storage requires configured credentials. Files dropped currently run in local demo mode.
@@ -129,7 +129,7 @@ export const DropZonePage: React.FC = () => {
       )}
 
       {error && (
-        <div className="p-3.5 bg-status-danger/10 border border-status-danger/30 rounded-[12px] text-status-danger text-xs flex items-center space-x-2.5 font-medium">
+        <div className="p-3.5 bg-status-danger/10 border border-status-danger/30 rounded-md text-status-danger text-xs flex items-center space-x-2.5 font-medium">
           <AlertCircle className="w-4 h-4 flex-shrink-0" />
           <span>{error}</span>
         </div>
@@ -161,7 +161,7 @@ export const DropZonePage: React.FC = () => {
           setIsDraggingOver(false);
           if (!uploading) handleFileUpload(e.dataTransfer.files);
         }}
-        className={`p-8 sm:p-10 rounded-[18px] border-2 border-dashed transition-all duration-fast cursor-pointer flex flex-col items-center justify-center text-center shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-primary ${
+        className={`p-8 sm:p-10 rounded-xl border-2 border-dashed transition-all duration-fast cursor-pointer flex flex-col items-center justify-center text-center shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-primary ${
           uploading
             ? 'border-accent-primary bg-accent-primary/5 cursor-wait'
             : isDraggingOver
@@ -180,7 +180,7 @@ export const DropZonePage: React.FC = () => {
 
         <div className={`w-14 h-14 rounded-full flex items-center justify-center mb-3.5 shadow-sm transition-all ${
           uploading 
-            ? 'bg-accent-primary text-white animate-pulse'
+            ? 'bg-accent-primary text-on-accent animate-pulse'
             : 'bg-accent-primary/10 text-accent-primary'
         }`}>
           <CloudUpload className="w-7 h-7" />
@@ -239,7 +239,7 @@ export const DropZonePage: React.FC = () => {
                 className="py-3 px-4 flex items-center justify-between hover:bg-subtle/40 transition-colors duration-fast min-h-[52px]"
               >
                 <div className="flex items-center space-x-3.5 truncate pr-3">
-                  <div className="w-9 h-9 rounded-[10px] bg-accent-primary/10 text-accent-primary flex items-center justify-center flex-shrink-0">
+                  <div className="w-9 h-9 rounded-md bg-accent-primary/10 text-accent-primary flex items-center justify-center flex-shrink-0">
                     <File className="w-4 h-4" />
                   </div>
                   <div className="truncate">

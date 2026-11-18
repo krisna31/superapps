@@ -134,7 +134,7 @@ export const ShortlinksPage: React.FC = () => {
 
         <button
           onClick={() => setIsModalOpen(true)}
-          className="ios-btn ios-btn-primary rounded-[10px] self-start sm:self-auto text-xs font-semibold min-h-[40px] px-4"
+          className="ios-btn ios-btn-primary rounded-md self-start sm:self-auto text-xs font-semibold min-h-[40px] px-4"
         >
           <Plus className="w-4 h-4" />
           <span>New Shortlink</span>
@@ -181,7 +181,7 @@ export const ShortlinksPage: React.FC = () => {
                 <div className="flex items-center space-x-2 flex-shrink-0">
                   <button
                     onClick={() => setSelectedAnalyticsLink(link)}
-                    className="ios-btn ios-btn-secondary rounded-[8px] px-3 py-1 text-xs font-medium tabular-nums min-h-[34px]"
+                    className="ios-btn ios-btn-secondary rounded-sm px-3 py-1 text-xs font-medium tabular-nums min-h-[34px]"
                     title="View detailed click analytics and tracker"
                   >
                     <BarChart2 className="w-3.5 h-3.5 text-accent-primary" />
@@ -235,7 +235,7 @@ export const ShortlinksPage: React.FC = () => {
             aria-modal="true"
             aria-labelledby="new-shortlink-modal-title"
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-sm bg-elevated/95 backdrop-blur-2xl border border-border-subtle rounded-[20px] p-6 shadow-2xl"
+            className="w-full max-w-sm bg-elevated/95 backdrop-blur-2xl border border-border-subtle rounded-xl p-6 shadow-2xl"
           >
             <div className="flex items-center justify-between mb-4 pb-2.5 border-b border-border-subtle">
               <div>
@@ -255,7 +255,7 @@ export const ShortlinksPage: React.FC = () => {
             </div>
 
             {error && (
-              <div className="p-3 mb-3 bg-status-danger/10 border border-status-danger/30 rounded-[10px] text-status-danger text-xs font-medium">
+              <div className="p-3 mb-3 bg-status-danger/10 border border-status-danger/30 rounded-md text-status-danger text-xs font-medium">
                 {error}
               </div>
             )}
@@ -272,7 +272,7 @@ export const ShortlinksPage: React.FC = () => {
                   value={originalUrl}
                   onChange={(e) => setOriginalUrl(e.target.value)}
                   placeholder="https://example.com/very/long/url"
-                  className="w-full px-3 py-2 text-xs rounded-[10px] border border-border-default bg-surface text-ink placeholder:text-ink-muted focus:outline-none focus:ring-2 focus:ring-accent-primary/20 focus:border-accent-primary min-h-[44px]"
+                  className="w-full px-3 py-2 text-xs rounded-md border border-border-default bg-surface text-ink placeholder:text-ink-muted focus:outline-none focus:ring-2 focus:ring-accent-primary/20 focus:border-accent-primary min-h-[44px]"
                 />
               </div>
 
@@ -281,7 +281,7 @@ export const ShortlinksPage: React.FC = () => {
                   Custom Slug (optional)
                 </label>
                 <div className="flex items-center">
-                  <span className="px-3 py-2.5 border border-r-0 border-border-default bg-subtle text-xs text-ink-muted rounded-l-[10px] min-h-[44px] flex items-center">
+                  <span className="px-3 py-2.5 border border-r-0 border-border-default bg-subtle text-xs text-ink-muted rounded-l-md min-h-[44px] flex items-center">
                     /r/
                   </span>
                   <input
@@ -290,7 +290,7 @@ export const ShortlinksPage: React.FC = () => {
                     value={customSlug}
                     onChange={(e) => setCustomSlug(e.target.value)}
                     placeholder="my-link"
-                    className="w-full px-3 py-2 text-xs rounded-r-[10px] border border-border-default bg-surface text-ink placeholder:text-ink-muted focus:outline-none focus:ring-2 focus:ring-accent-primary/20 focus:border-accent-primary min-h-[44px]"
+                    className="w-full px-3 py-2 text-xs rounded-r-md border border-border-default bg-surface text-ink placeholder:text-ink-muted focus:outline-none focus:ring-2 focus:ring-accent-primary/20 focus:border-accent-primary min-h-[44px]"
                   />
                 </div>
               </div>
@@ -305,7 +305,7 @@ export const ShortlinksPage: React.FC = () => {
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
                   placeholder="e.g. Portfolio Website"
-                  className="w-full px-3 py-2 text-xs rounded-[10px] border border-border-default bg-surface text-ink placeholder:text-ink-muted focus:outline-none focus:ring-2 focus:ring-accent-primary/20 focus:border-accent-primary min-h-[44px]"
+                  className="w-full px-3 py-2 text-xs rounded-md border border-border-default bg-surface text-ink placeholder:text-ink-muted focus:outline-none focus:ring-2 focus:ring-accent-primary/20 focus:border-accent-primary min-h-[44px]"
                 />
               </div>
 
@@ -313,13 +313,13 @@ export const ShortlinksPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setIsModalOpen(false)}
-                  className="ios-btn ios-btn-secondary rounded-[10px] text-xs font-semibold py-2 px-4"
+                  className="ios-btn ios-btn-secondary rounded-md text-xs font-semibold py-2 px-4"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="ios-btn ios-btn-primary rounded-[10px] text-xs font-semibold py-2 px-4 shadow-sm"
+                  className="ios-btn ios-btn-primary rounded-md text-xs font-semibold py-2 px-4 shadow-sm"
                 >
                   Create Link
                 </button>
@@ -368,13 +368,13 @@ export const ShortlinksPage: React.FC = () => {
               aria-modal="true"
               aria-labelledby="shortlink-analytics-modal-title"
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-2xl max-h-[90vh] flex flex-col bg-elevated/95 backdrop-blur-2xl border border-border-subtle rounded-[20px] shadow-2xl overflow-hidden"
+              className="w-full max-w-2xl max-h-[90vh] flex flex-col bg-elevated/95 backdrop-blur-2xl border border-border-subtle rounded-xl shadow-2xl overflow-hidden"
             >
               {/* Modal Header */}
               <div className="p-4 border-b border-border-subtle flex items-center justify-between flex-shrink-0 bg-subtle/50">
                 <div className="min-w-0 pr-3">
                   <div className="flex items-center space-x-2">
-                    <div className="p-1.5 rounded-[8px] bg-accent-primary/10 text-accent-primary">
+                    <div className="p-1.5 rounded-sm bg-accent-primary/10 text-accent-primary">
                       <BarChart2 className="w-4 h-4" />
                     </div>
                     <h3 id="shortlink-analytics-modal-title" className="font-display font-bold text-sm text-ink truncate">
@@ -506,7 +506,7 @@ export const ShortlinksPage: React.FC = () => {
                               {log.country || log.countryCode || 'Global'} {log.city ? `(${log.city})` : ''}
                             </span>
                             {log.ip && (
-                              <span className="text-[10px] px-1.5 py-0.2 rounded bg-subtle text-ink font-mono">
+                              <span className="text-[10px] px-1.5 py-0.5 rounded bg-subtle text-ink font-mono">
                                 {log.ip}
                               </span>
                             )}
@@ -533,7 +533,7 @@ export const ShortlinksPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setSelectedAnalyticsLink(null)}
-                  className="ios-btn ios-btn-primary rounded-[10px] text-xs font-semibold py-2 px-4 shadow-sm"
+                  className="ios-btn ios-btn-primary rounded-md text-xs font-semibold py-2 px-4 shadow-sm"
                 >
                   Close Analytics
                 </button>

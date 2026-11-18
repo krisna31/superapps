@@ -41,6 +41,9 @@ describe('SettingsPage Component', () => {
 
     expect(screen.getByText('Administrator Access Required')).toBeInTheDocument();
     expect(screen.getByText(/restricted exclusively to the workspace Superadmin/i)).toBeInTheDocument();
+    expect(screen.queryAllByRole('switch')).toHaveLength(0);
+    expect(screen.getByText('Workspace Data Portability & Backup')).toBeInTheDocument();
+    expect(screen.getByText('Design Archetype Roster')).toBeInTheDocument();
   });
 
   it('renders admin toggles and system info for superadmin user', async () => {

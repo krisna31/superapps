@@ -135,22 +135,8 @@ export const SettingsPage: React.FC = () => {
   };
 
   if (!isSuperadmin) {
-    return (
-      <div className="ios-inset-grouped bg-surface shadow-sm border border-status-danger/30 p-8 text-center max-w-lg mx-auto my-12 animate-fade-in">
-        <div className="w-14 h-14 rounded-full bg-status-danger/10 text-status-danger flex items-center justify-center mx-auto mb-4 border border-status-danger/20">
-          <ShieldAlert className="w-7 h-7" />
-        </div>
-        <div className="text-[11px] font-semibold text-status-danger uppercase tracking-wider mb-1">
-          Access Denied
-        </div>
-        <h2 className="text-xl font-display font-bold tracking-tight text-ink">
-          Administrator Access Required
-        </h2>
-        <p className="text-xs text-ink-secondary mt-2 max-w-sm mx-auto leading-relaxed">
-          The settings dashboard contains sensitive security policies and workspace access controls restricted exclusively to the workspace Superadmin.
-        </p>
-      </div>
-    );
+    // Non-superadmin users can access Data Portability, Theme Studio, and System Info below,
+    // while Access Control Policies and Superadmin Governance remain restricted.
   }
 
   const handleToggleGuestAccess = async () => {
@@ -183,180 +169,203 @@ export const SettingsPage: React.FC = () => {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-border-subtle">
         <div>
           <div className="flex items-center space-x-2 mb-0.5">
-            <span className="text-xs font-semibold text-accent-primary uppercase tracking-wider">Security & Governance</span>
+            <span className="text-xs font-semibold text-accent-primary uppercase tracking-wider">
+              {isSuperadmin ? 'Security & Governance' : 'Workspace Settings'}
+            </span>
             <ShieldCheck className="w-4 h-4 text-accent-primary" />
           </div>
           <h1 className="text-2xl font-display font-bold text-ink tracking-tight">
-            System Administration & Security
+            {isSuperadmin ? 'System Administration & Security' : 'Workspace Settings & Backup'}
           </h1>
           <p className="text-xs text-ink-secondary mt-0.5">
-            Configure access controls, guest mode, registration policies, and workspace parameters.
+            {isSuperadmin
+              ? 'Configure access controls, guest mode, registration policies, and workspace parameters.'
+              : 'Manage your workspace backups, appearance theme, and system status.'}
           </p>
         </div>
 
         <div className="flex items-center space-x-2 self-start sm:self-auto">
           <span className="inline-flex items-center px-3 py-1 text-xs font-semibold rounded-full bg-accent-primary/10 text-accent-primary border border-accent-primary/20">
             <span className="w-2 h-2 rounded-full bg-accent-primary mr-2 animate-pulse" />
-            Superadmin Session
+            {isSuperadmin ? 'Superadmin Session' : 'Workspace Settings'}
           </span>
         </div>
       </div>
 
       {/* Notifications */}
       {saveSuccessMessage && (
-        <div className="p-3.5 rounded-[12px] bg-status-success/10 border border-status-success/30 text-status-success text-xs font-medium flex items-center space-x-2.5 animate-fade-in shadow-sm">
+        <div className="p-3.5 rounded-md bg-status-success/10 border border-status-success/30 text-status-success text-xs font-medium flex items-center space-x-2.5 animate-fade-in shadow-sm">
           <CheckCircle2 className="w-4 h-4 flex-shrink-0 text-status-success" />
           <span>{saveSuccessMessage}</span>
         </div>
       )}
 
       {errorMessage && (
-        <div className="p-3.5 rounded-[12px] bg-status-danger/10 border border-status-danger/30 text-status-danger text-xs font-medium flex items-center space-x-2.5 animate-fade-in shadow-sm">
+        <div className="p-3.5 rounded-md bg-status-danger/10 border border-status-danger/30 text-status-danger text-xs font-medium flex items-center space-x-2.5 animate-fade-in shadow-sm">
           <AlertTriangle className="w-4 h-4 flex-shrink-0 text-status-danger" />
           <span>{errorMessage}</span>
         </div>
       )}
 
-      {/* 1. Access Control Section: iOS Settings Grouped Table */}
-      <div className="space-y-2">
-        <div className="text-xs font-semibold uppercase tracking-wider text-ink-muted px-1">
-          Access Control Policies
-        </div>
-
-        <div className="ios-inset-grouped bg-surface shadow-sm divide-y divide-border-subtle overflow-hidden">
-          {/* Row 1: Guest Mode Access */}
-          <div className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div className="flex items-start space-x-3.5">
-              <div className="p-2.5 rounded-[10px] bg-subtle text-accent-primary mt-0.5">
-                {systemSettings.allowGuestAccess ? <Unlock className="w-5 h-5 text-accent-primary" /> : <Lock className="w-5 h-5 text-ink-muted" />}
-              </div>
-              <div className="space-y-0.5">
-                <div className="flex items-center space-x-2">
-                  <h3 className="text-sm font-semibold text-ink">
-                    Guest Mode Access
-                  </h3>
-                  <span className={`text-[10px] font-semibold px-2 py-0.5 rounded-full ${
-                    systemSettings.allowGuestAccess 
-                      ? 'bg-status-success/15 text-status-success' 
-                      : 'bg-status-danger/15 text-status-danger'
-                  }`}>
-                    {systemSettings.allowGuestAccess ? 'Guest Allowed' : 'Strict Lock Screen Enforced'}
-                  </span>
-                </div>
-                <p className="text-xs text-ink-secondary leading-relaxed max-w-xl">
-                  When enabled, visitors can use tools and store data locally without logging in. When disabled, the entire workspace is locked behind an authentication wall.
-                </p>
-              </div>
+      {/* 1 & 2. Access Control Policies & Superadmin Governance (Superadmin Only) */}
+      {isSuperadmin ? (
+        <>
+          <div className="space-y-2">
+            <div className="text-xs font-semibold uppercase tracking-wider text-ink-muted px-1">
+              Access Control Policies
             </div>
 
-            {/* Apple Native Switch */}
-            <button
-              type="button"
-              role="switch"
-              aria-checked={systemSettings.allowGuestAccess}
-              onClick={handleToggleGuestAccess}
-              className={`relative inline-flex h-7 w-12 flex-shrink-0 cursor-pointer rounded-full p-1 transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-accent-primary/20 ${
-                systemSettings.allowGuestAccess ? 'bg-[#34C759]' : 'bg-border-strong/70 dark:bg-border-strong'
-              }`}
-              title="Toggle Guest Mode"
-            >
-              <span
-                className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow-ios-md transition-transform duration-200 ease-in-out ${
-                  systemSettings.allowGuestAccess ? 'translate-x-5' : 'translate-x-0'
-                }`}
-              />
-            </button>
-          </div>
-
-          {/* Row 2: User Registration */}
-          <div className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div className="flex items-start space-x-3.5">
-              <div className="p-2.5 rounded-[10px] bg-subtle text-accent-primary mt-0.5">
-                {systemSettings.allowUserRegistration ? <UserCheck className="w-5 h-5 text-accent-primary" /> : <Users className="w-5 h-5 text-ink-muted" />}
-              </div>
-              <div className="space-y-0.5">
-                <div className="flex items-center space-x-2">
-                  <h3 className="text-sm font-semibold text-ink">
-                    User Registration
-                  </h3>
-                  <span className={`text-[10px] font-semibold px-2 py-0.5 rounded-full ${
-                    systemSettings.allowUserRegistration 
-                      ? 'bg-accent-primary/15 text-accent-primary' 
-                      : 'bg-amber-500/15 text-amber-600 dark:text-amber-400'
-                  }`}>
-                    {systemSettings.allowUserRegistration ? 'Open Registration' : 'Registration Closed'}
-                  </span>
+            <div className="ios-inset-grouped bg-surface shadow-sm divide-y divide-border-subtle overflow-hidden">
+              {/* Row 1: Guest Mode Access */}
+              <div className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div className="flex items-start space-x-3.5">
+                  <div className="p-2.5 rounded-md bg-subtle text-accent-primary mt-0.5">
+                    {systemSettings.allowGuestAccess ? <Unlock className="w-5 h-5 text-accent-primary" /> : <Lock className="w-5 h-5 text-ink-muted" />}
+                  </div>
+                  <div className="space-y-0.5">
+                    <div className="flex items-center space-x-2">
+                      <h3 className="text-sm font-semibold text-ink">
+                        Guest Mode Access
+                      </h3>
+                      <span className={`text-[10px] font-semibold px-2 py-0.5 rounded-full ${
+                        systemSettings.allowGuestAccess 
+                          ? 'bg-status-success/15 text-status-success' 
+                          : 'bg-status-danger/15 text-status-danger'
+                      }`}>
+                        {systemSettings.allowGuestAccess ? 'Guest Allowed' : 'Strict Lock Screen Enforced'}
+                      </span>
+                    </div>
+                    <p className="text-xs text-ink-secondary leading-relaxed max-w-xl">
+                      When enabled, visitors can use tools and store data locally without logging in. When disabled, the entire workspace is locked behind an authentication wall.
+                    </p>
+                  </div>
                 </div>
-                <p className="text-xs text-ink-secondary leading-relaxed max-w-xl">
-                  When enabled, visitors can create their own accounts via the registration form. When disabled, the Sign Up tab is hidden and only existing accounts can authenticate.
-                </p>
+
+                {/* Native Switch */}
+                <button
+                  type="button"
+                  role="switch"
+                  aria-checked={systemSettings.allowGuestAccess}
+                  onClick={handleToggleGuestAccess}
+                  className={`relative inline-flex h-7 w-12 flex-shrink-0 cursor-pointer rounded-full p-1 transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-accent-primary/20 ${
+                    systemSettings.allowGuestAccess ? 'bg-status-success' : 'bg-border-strong/70 dark:bg-border-strong'
+                  }`}
+                  title="Toggle Guest Mode"
+                >
+                  <span
+                    className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow-ios-md transition-transform duration-200 ease-in-out ${
+                      systemSettings.allowGuestAccess ? 'translate-x-5' : 'translate-x-0'
+                    }`}
+                  />
+                </button>
+              </div>
+
+              {/* Row 2: User Registration */}
+              <div className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div className="flex items-start space-x-3.5">
+                  <div className="p-2.5 rounded-md bg-subtle text-accent-primary mt-0.5">
+                    {systemSettings.allowUserRegistration ? <UserCheck className="w-5 h-5 text-accent-primary" /> : <Users className="w-5 h-5 text-ink-muted" />}
+                  </div>
+                  <div className="space-y-0.5">
+                    <div className="flex items-center space-x-2">
+                      <h3 className="text-sm font-semibold text-ink">
+                        User Registration
+                      </h3>
+                      <span className={`text-[10px] font-semibold px-2 py-0.5 rounded-full ${
+                        systemSettings.allowUserRegistration 
+                          ? 'bg-accent-primary/15 text-accent-primary' 
+                          : 'bg-amber-500/15 text-amber-600 dark:text-amber-400'
+                      }`}>
+                        {systemSettings.allowUserRegistration ? 'Open Registration' : 'Registration Closed'}
+                      </span>
+                    </div>
+                    <p className="text-xs text-ink-secondary leading-relaxed max-w-xl">
+                      When enabled, visitors can create their own accounts via the registration form. When disabled, the Sign Up tab is hidden and only existing accounts can authenticate.
+                    </p>
+                  </div>
+                </div>
+
+                {/* Native Switch */}
+                <button
+                  type="button"
+                  role="switch"
+                  aria-checked={systemSettings.allowUserRegistration}
+                  onClick={handleToggleUserRegistration}
+                  className={`relative inline-flex h-7 w-12 flex-shrink-0 cursor-pointer rounded-full p-1 transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-accent-primary/20 ${
+                    systemSettings.allowUserRegistration ? 'bg-status-success' : 'bg-border-strong/70 dark:bg-border-strong'
+                  }`}
+                  title="Toggle User Registration"
+                >
+                  <span
+                    className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow-ios-md transition-transform duration-200 ease-in-out ${
+                      systemSettings.allowUserRegistration ? 'translate-x-5' : 'translate-x-0'
+                    }`}
+                  />
+                </button>
               </div>
             </div>
-
-            {/* Apple Native Switch */}
-            <button
-              type="button"
-              role="switch"
-              aria-checked={systemSettings.allowUserRegistration}
-              onClick={handleToggleUserRegistration}
-              className={`relative inline-flex h-7 w-12 flex-shrink-0 cursor-pointer rounded-full p-1 transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-accent-primary/20 ${
-                systemSettings.allowUserRegistration ? 'bg-[#34C759]' : 'bg-border-strong/70 dark:bg-border-strong'
-              }`}
-              title="Toggle User Registration"
-            >
-              <span
-                className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow-ios-md transition-transform duration-200 ease-in-out ${
-                  systemSettings.allowUserRegistration ? 'translate-x-5' : 'translate-x-0'
-                }`}
-              />
-            </button>
           </div>
-        </div>
-      </div>
 
-      {/* 2. Superadmin Account Configuration */}
-      <div className="space-y-2">
-        <div className="text-xs font-semibold uppercase tracking-wider text-ink-muted px-1">
-          Superadmin Governance
-        </div>
+          {/* 2. Superadmin Account Configuration */}
+          <div className="space-y-2">
+            <div className="text-xs font-semibold uppercase tracking-wider text-ink-muted px-1">
+              Superadmin Governance
+            </div>
 
-        <div className="ios-inset-grouped bg-surface shadow-sm p-4 sm:p-5 space-y-3">
-          <div className="flex items-center space-x-2">
-            <Mail className="w-4 h-4 text-accent-primary" />
-            <h2 className="text-sm font-semibold text-ink">
-              Primary Superadmin Designation
-            </h2>
+            <div className="ios-inset-grouped bg-surface shadow-sm p-4 sm:p-5 space-y-3">
+              <div className="flex items-center space-x-2">
+                <Mail className="w-4 h-4 text-accent-primary" />
+                <h2 className="text-sm font-semibold text-ink">
+                  Primary Superadmin Designation
+                </h2>
+              </div>
+              <p className="text-xs text-ink-secondary leading-relaxed">
+                The designated email receives full superadmin privileges across all devices and client sessions upon authentication.
+              </p>
+
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+                <div className="flex-1">
+                  <input
+                    type="email"
+                    value={systemSettings.superadminEmail}
+                    readOnly
+                    aria-readonly="true"
+                    placeholder="name@example.com"
+                    className="w-full px-3.5 py-2 text-xs font-mono rounded-md border border-border-subtle bg-canvas/80 text-ink cursor-not-allowed select-all focus:outline-none min-h-[40px]"
+                  />
+                </div>
+                <span className="inline-flex items-center justify-center space-x-1.5 px-3.5 py-2 rounded-md bg-subtle text-ink text-xs font-semibold border border-border-subtle min-h-[40px]">
+                  <Lock className="w-3.5 h-3.5 text-accent-primary" />
+                  <span>Enforced in Security Rules</span>
+                </span>
+              </div>
+
+              <div className="p-3 rounded-md bg-subtle/50 border border-border-subtle text-xs text-ink-secondary flex items-start space-x-2.5">
+                <AlertTriangle className="w-4 h-4 flex-shrink-0 mt-0.5 text-accent-primary" />
+                <div className="leading-relaxed">
+                  <span className="font-semibold text-ink">Security Notice: </span>
+                  <span>The superadmin identity (jelvinkrisnaputra31@gmail.com) is hardcoded and cryptographically verified in firestore.rules.</span>
+                </div>
+              </div>
+            </div>
           </div>
-          <p className="text-xs text-ink-secondary leading-relaxed">
-            The designated email receives full superadmin privileges across all devices and client sessions upon authentication.
+        </>
+      ) : (
+        <div className="ios-inset-grouped bg-surface shadow-sm border border-status-danger/30 p-6 text-center animate-fade-in">
+          <div className="w-12 h-12 rounded-full bg-status-danger/10 text-status-danger flex items-center justify-center mx-auto mb-3 border border-status-danger/20">
+            <ShieldAlert className="w-6 h-6" />
+          </div>
+          <div className="text-[11px] font-semibold text-status-danger uppercase tracking-wider mb-1">
+            Access Denied
+          </div>
+          <h2 className="text-lg font-display font-bold tracking-tight text-ink">
+            Administrator Access Required
+          </h2>
+          <p className="text-xs text-ink-secondary mt-1.5 max-w-md mx-auto leading-relaxed">
+            The settings dashboard contains sensitive security policies and workspace access controls restricted exclusively to the workspace Superadmin.
           </p>
-
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
-            <div className="flex-1">
-              <input
-                type="email"
-                value={systemSettings.superadminEmail}
-                readOnly
-                aria-readonly="true"
-                placeholder="name@example.com"
-                className="w-full px-3.5 py-2 text-xs font-mono rounded-[10px] border border-border-subtle bg-canvas/80 text-ink cursor-not-allowed select-all focus:outline-none min-h-[40px]"
-              />
-            </div>
-            <span className="inline-flex items-center justify-center space-x-1.5 px-3.5 py-2 rounded-[10px] bg-subtle text-ink text-xs font-semibold border border-border-subtle min-h-[40px]">
-              <Lock className="w-3.5 h-3.5 text-accent-primary" />
-              <span>Enforced in Security Rules</span>
-            </span>
-          </div>
-
-          <div className="p-3 rounded-[10px] bg-subtle/50 border border-border-subtle text-xs text-ink-secondary flex items-start space-x-2.5">
-            <AlertTriangle className="w-4 h-4 flex-shrink-0 mt-0.5 text-accent-primary" />
-            <div className="leading-relaxed">
-              <span className="font-semibold text-ink">Security Notice: </span>
-              <span>The superadmin identity (jelvinkrisnaputra31@gmail.com) is hardcoded and cryptographically verified in firestore.rules.</span>
-            </div>
-          </div>
         </div>
-      </div>
+      )}
 
       {/* 3. Workspace Data Portability & Backup Center */}
       <div className="space-y-2">
@@ -387,7 +396,7 @@ export const SettingsPage: React.FC = () => {
                 value={backupPassphrase}
                 onChange={(e) => setBackupPassphrase(e.target.value)}
                 placeholder="Leave blank for plain JSON, or enter passphrase to encrypt"
-                className="w-full pl-9 pr-3.5 py-2 text-xs rounded-[10px] border border-border-subtle bg-canvas text-ink placeholder:text-ink-muted focus:outline-none focus:ring-2 focus:ring-accent-primary/20 focus:border-accent-primary min-h-[40px]"
+                className="w-full pl-9 pr-3.5 py-2 text-xs rounded-md border border-border-subtle bg-canvas text-ink placeholder:text-ink-muted focus:outline-none focus:ring-2 focus:ring-accent-primary/20 focus:border-accent-primary min-h-[40px]"
               />
             </div>
           </div>
@@ -396,7 +405,7 @@ export const SettingsPage: React.FC = () => {
             <button
               onClick={handleExportWorkspace}
               disabled={isExporting}
-              className="ios-btn ios-btn-primary rounded-[10px] text-xs font-semibold px-4 min-h-[40px] flex items-center space-x-1.5 disabled:opacity-50"
+              className="ios-btn ios-btn-primary rounded-md text-xs font-semibold px-4 min-h-[40px] flex items-center space-x-1.5 disabled:opacity-50"
             >
               <Download className="w-4 h-4" />
               <span>
@@ -419,7 +428,7 @@ export const SettingsPage: React.FC = () => {
             <button
               onClick={() => fileInputRef.current?.click()}
               disabled={isImporting}
-              className="ios-btn ios-btn-secondary rounded-[10px] text-xs font-medium px-4 min-h-[40px] flex items-center space-x-1.5 disabled:opacity-50"
+              className="ios-btn ios-btn-secondary rounded-md text-xs font-medium px-4 min-h-[40px] flex items-center space-x-1.5 disabled:opacity-50"
             >
               <Upload className="w-4 h-4" />
               <span>{isImporting ? 'Importing...' : 'Import Workspace Backup'}</span>
@@ -427,7 +436,7 @@ export const SettingsPage: React.FC = () => {
 
             <button
               onClick={handleResetWorkspace}
-              className="px-4 py-2 rounded-[10px] border border-status-danger/30 bg-status-danger/10 hover:bg-status-danger hover:text-white text-status-danger text-xs font-semibold transition-all min-h-[40px] flex items-center space-x-1.5 ml-auto"
+              className="px-4 py-2 rounded-md border border-status-danger/30 bg-status-danger/10 hover:bg-status-danger hover:text-white text-status-danger text-xs font-semibold transition-all min-h-[40px] flex items-center space-x-1.5 ml-auto"
               title="Wipe demo and custom data to start clean"
             >
               <Trash2 className="w-4 h-4" />
@@ -521,7 +530,7 @@ export const SettingsPage: React.FC = () => {
                   <div>
                     <div className="flex items-start justify-between gap-1.5 mb-1">
                       <span className="font-display font-bold text-xs text-ink">{theme.name}</span>
-                      <span className="text-[10px] px-1.5 py-0.2 rounded font-mono font-medium bg-surface border border-border-subtle text-ink-muted whitespace-nowrap">
+                      <span className="text-[10px] px-1.5 py-0.5 rounded font-mono font-medium bg-surface border border-border-subtle text-ink-muted whitespace-nowrap">
                         {theme.badge}
                       </span>
                     </div>
@@ -561,7 +570,7 @@ export const SettingsPage: React.FC = () => {
                   </div>
 
                   {isSelected && (
-                    <div className="absolute top-2 right-2 w-4 h-4 rounded-full bg-accent-primary text-white flex items-center justify-center shadow-sm">
+                    <div className="absolute top-2 right-2 w-4 h-4 rounded-full bg-accent-primary text-on-accent flex items-center justify-center shadow-sm">
                       <Check className="w-2.5 h-2.5 stroke-[3]" />
                     </div>
                   )}
@@ -587,19 +596,19 @@ export const SettingsPage: React.FC = () => {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
-            <div className="p-3.5 rounded-[12px] bg-subtle/50 border border-border-subtle">
+            <div className="p-3.5 rounded-md bg-subtle/50 border border-border-subtle">
               <span className="text-ink-muted block text-[10px] uppercase font-semibold mb-1">Architecture</span>
               <span className="font-semibold text-ink">GitHub Pages SPA + Firebase</span>
             </div>
 
-            <div className="p-3.5 rounded-[12px] bg-subtle/50 border border-border-subtle">
+            <div className="p-3.5 rounded-md bg-subtle/50 border border-border-subtle">
               <span className="text-ink-muted block text-[10px] uppercase font-semibold mb-1">Database Mode</span>
               <span className="font-semibold text-ink">
                 {isFirebaseConfigured ? 'Firestore + Multi-tab Cache' : 'Local Storage Fallback'}
               </span>
             </div>
 
-            <div className="p-3.5 rounded-[12px] bg-subtle/50 border border-border-subtle">
+            <div className="p-3.5 rounded-md bg-subtle/50 border border-border-subtle">
               <span className="text-ink-muted block text-[10px] uppercase font-semibold mb-1">Production Domain</span>
               <span className="font-semibold text-accent-primary flex items-center space-x-1.5">
                 <Globe className="w-3.5 h-3.5 text-accent-primary" />
@@ -607,21 +616,21 @@ export const SettingsPage: React.FC = () => {
               </span>
             </div>
 
-            <div className="p-3.5 rounded-[12px] bg-subtle/50 border border-border-subtle">
+            <div className="p-3.5 rounded-md bg-subtle/50 border border-border-subtle">
               <span className="text-ink-muted block text-[10px] uppercase font-semibold mb-1">Active Superadmin</span>
               <span className="font-semibold text-ink truncate block">
                 {systemSettings.superadminEmail}
               </span>
             </div>
 
-            <div className="p-3.5 rounded-[12px] bg-subtle/50 border border-border-subtle">
+            <div className="p-3.5 rounded-md bg-subtle/50 border border-border-subtle">
               <span className="text-ink-muted block text-[10px] uppercase font-semibold mb-1">Current User Role</span>
               <span className="font-semibold text-accent-primary uppercase">
                 {user?.role || 'user'}
               </span>
             </div>
 
-            <div className="p-3.5 rounded-[12px] bg-subtle/50 border border-border-subtle">
+            <div className="p-3.5 rounded-md bg-subtle/50 border border-border-subtle">
               <span className="text-ink-muted block text-[10px] uppercase font-semibold mb-1">Release Version</span>
               <span className="font-semibold text-ink">v1.0.0 (Milestone 2)</span>
             </div>

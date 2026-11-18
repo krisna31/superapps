@@ -155,7 +155,7 @@
   padding: 6px 14px;
   font-size: 0.8125rem;
   font-weight: 500;
-  border-radius: 6px;
+  border-radius: var(--radius-xs, 4px);
   color: var(--text-secondary);
   transition: all var(--duration-fast) var(--ease-ios);
   cursor: pointer;

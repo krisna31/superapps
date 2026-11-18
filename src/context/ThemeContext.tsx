@@ -210,6 +210,14 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         root.classList.remove('dark');
         root.classList.add('light');
       }
+
+      // Sync browser chrome theme-color with active archetype canvas
+      const activeCanvas = getComputedStyle(root).getPropertyValue('--bg-canvas').trim();
+      if (activeCanvas) {
+        document.querySelectorAll('meta[name="theme-color"]').forEach((meta) => {
+          meta.setAttribute('content', activeCanvas);
+        });
+      }
     };
 
     applyTheme();

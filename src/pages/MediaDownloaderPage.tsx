@@ -236,7 +236,7 @@ export const MediaDownloaderPage: React.FC = () => {
         <div className="flex items-center space-x-2">
           <button
             onClick={() => setShowConfigModal(true)}
-            className="ios-btn ios-btn-secondary rounded-[10px] text-xs font-semibold min-h-[40px] px-3.5"
+            className="ios-btn ios-btn-secondary rounded-md text-xs font-semibold min-h-[40px] px-3.5"
           >
             <SlidersHorizontal className="w-3.5 h-3.5" />
             <span>API Settings</span>
@@ -261,7 +261,7 @@ export const MediaDownloaderPage: React.FC = () => {
                 if (error) setError(null);
               }}
               placeholder="Paste Instagram Reel, Facebook Video, TikTok, YouTube, or direct video URL..."
-              className="w-full pl-3.5 pr-28 py-2.5 text-xs rounded-[10px] bg-subtle/50 border border-border-default text-ink placeholder:text-ink-muted focus:outline-none focus:ring-2 focus:ring-accent-primary/20 focus:border-accent-primary min-h-[44px]"
+              className="w-full pl-3.5 pr-28 py-2.5 text-xs rounded-md bg-subtle/50 border border-border-default text-ink placeholder:text-ink-muted focus:outline-none focus:ring-2 focus:ring-accent-primary/20 focus:border-accent-primary min-h-[44px]"
             />
             
             <div className="absolute right-1.5 flex items-center space-x-1">
@@ -282,7 +282,7 @@ export const MediaDownloaderPage: React.FC = () => {
               <button
                 type="button"
                 onClick={handlePaste}
-                className="ios-btn ios-btn-secondary rounded-[8px] px-2.5 py-1 text-xs font-semibold min-h-[32px]"
+                className="ios-btn ios-btn-secondary rounded-sm px-2.5 py-1 text-xs font-semibold min-h-[32px]"
                 title="Paste from clipboard"
               >
                 <ClipboardPaste className="w-3.5 h-3.5" />
@@ -331,7 +331,7 @@ export const MediaDownloaderPage: React.FC = () => {
                     aria-label="Video quality"
                     value={videoQuality}
                     onChange={(e: any) => setVideoQuality(e.target.value)}
-                    className="text-xs font-medium py-1.5 px-3 bg-subtle/60 border border-border-subtle rounded-[10px] text-ink focus:outline-none focus:ring-1 focus:ring-accent-primary"
+                    className="text-xs font-medium py-1.5 px-3 bg-subtle/60 border border-border-subtle rounded-md text-ink focus:outline-none focus:ring-1 focus:ring-accent-primary"
                   >
                     <option value="1080">1080p FHD</option>
                     <option value="720">720p HD</option>
@@ -346,7 +346,7 @@ export const MediaDownloaderPage: React.FC = () => {
             <button
               type="submit"
               disabled={loading || !url.trim()}
-              className="ios-btn ios-btn-primary rounded-[10px] px-4 py-2 text-xs font-semibold shadow-sm min-h-[40px] disabled:opacity-50 disabled:cursor-not-allowed"
+              className="ios-btn ios-btn-primary rounded-md px-4 py-2 text-xs font-semibold shadow-sm min-h-[40px] disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {loading ? (
                 <>
@@ -366,7 +366,7 @@ export const MediaDownloaderPage: React.FC = () => {
         {/* Error Alert with 1-Click Direct Resolvers */}
         {error && (
           <div className="space-y-3">
-            <div className="p-3 rounded-[12px] bg-status-danger/10 border border-status-danger/30 text-status-danger text-xs flex items-start space-x-2.5">
+            <div className="p-3 rounded-md bg-status-danger/10 border border-status-danger/30 text-status-danger text-xs flex items-start space-x-2.5">
               <AlertCircle className="w-4 h-4 flex-shrink-0 mt-0.5" />
               <div className="space-y-1">
                 <span className="font-semibold block">Extraction Notice:</span>
@@ -375,10 +375,10 @@ export const MediaDownloaderPage: React.FC = () => {
             </div>
 
             {/* Direct Resolver Bridges */}
-            <div className="p-3.5 rounded-[14px] bg-subtle/50 border border-border-subtle space-y-2.5">
+            <div className="p-3.5 rounded-lg bg-subtle/50 border border-border-subtle space-y-2.5">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
                 <div className="flex items-center space-x-2">
-                  <span className="text-[10px] font-semibold text-white bg-accent-primary px-2 py-0.5 rounded-full">
+                  <span className="text-[10px] font-semibold text-on-accent bg-accent-primary px-2 py-0.5 rounded-full">
                     Direct Resolver Bridges
                   </span>
                   <span className="text-xs font-medium text-ink">
@@ -393,7 +393,7 @@ export const MediaDownloaderPage: React.FC = () => {
                       setCopiedId('ytdlp-btn');
                       setTimeout(() => setCopiedId(null), 2000);
                     }}
-                    className="ios-btn ios-btn-secondary rounded-[8px] px-2.5 py-1 text-xs font-medium min-h-[32px]"
+                    className="ios-btn ios-btn-secondary rounded-sm px-2.5 py-1 text-xs font-medium min-h-[32px]"
                     title="Copy ready-to-run yt-dlp CLI command for terminal"
                   >
                     {copiedId === 'ytdlp-btn' ? <Check className="w-3 h-3 text-status-success" /> : <Terminal className="w-3 h-3" />}
@@ -407,7 +407,7 @@ export const MediaDownloaderPage: React.FC = () => {
                       setCopiedId('url-btn');
                       setTimeout(() => setCopiedId(null), 2000);
                     }}
-                    className="ios-btn ios-btn-secondary rounded-[8px] px-2.5 py-1 text-xs font-medium min-h-[32px]"
+                    className="ios-btn ios-btn-secondary rounded-sm px-2.5 py-1 text-xs font-medium min-h-[32px]"
                   >
                     {copiedId === 'url-btn' ? <Check className="w-3 h-3 text-status-success" /> : <Copy className="w-3 h-3" />}
                     <span>{copiedId === 'url-btn' ? 'Copied URL!' : 'Copy Media URL'}</span>
@@ -422,7 +422,7 @@ export const MediaDownloaderPage: React.FC = () => {
                     href={portal.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="p-3 rounded-[12px] border border-border-subtle hover:border-accent-primary bg-surface transition-colors flex items-center justify-between group shadow-sm"
+                    className="p-3 rounded-md border border-border-subtle hover:border-accent-primary bg-surface transition-colors flex items-center justify-between group shadow-sm"
                   >
                     <div className="min-w-0 pr-2">
                       <span className="font-semibold text-xs text-ink group-hover:text-accent-primary transition-colors block">
@@ -463,7 +463,7 @@ export const MediaDownloaderPage: React.FC = () => {
           {result.url && (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
               {/* Media Preview Player */}
-              <div className="rounded-[14px] bg-black overflow-hidden flex items-center justify-center min-h-[220px] max-h-[340px] border border-border-subtle shadow-inner">
+              <div className="rounded-lg bg-black overflow-hidden flex items-center justify-center min-h-[220px] max-h-[340px] border border-border-subtle shadow-inner">
                 {downloadMode === 'audio' ? (
                   <div className="p-6 text-center space-y-3 w-full">
                     <div className="w-12 h-12 mx-auto rounded-full bg-surface text-accent-primary flex items-center justify-center shadow-sm">
@@ -512,7 +512,7 @@ export const MediaDownloaderPage: React.FC = () => {
                   <button
                     onClick={() => handleDownload(result.url!, result.filename, 'single-main')}
                     disabled={downloadingItem === 'single-main'}
-                    className="ios-btn ios-btn-primary w-full py-2.5 rounded-[10px] text-xs font-semibold shadow-sm min-h-[44px]"
+                    className="ios-btn ios-btn-primary w-full py-2.5 rounded-md text-xs font-semibold shadow-sm min-h-[44px]"
                   >
                     {downloadingItem === 'single-main' ? (
                       <>
@@ -530,7 +530,7 @@ export const MediaDownloaderPage: React.FC = () => {
                   <div className="grid grid-cols-2 gap-2">
                     <button
                       onClick={() => copyToClipboard(result.url!, 'stream-url')}
-                      className="ios-btn ios-btn-secondary rounded-[10px] text-xs font-semibold min-h-[40px]"
+                      className="ios-btn ios-btn-secondary rounded-md text-xs font-semibold min-h-[40px]"
                     >
                       {copiedId === 'stream-url' ? (
                         <>
@@ -549,7 +549,7 @@ export const MediaDownloaderPage: React.FC = () => {
                       href={sanitizeRedirectUrl(result.url) || '#'}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="ios-btn ios-btn-secondary rounded-[10px] text-xs font-semibold min-h-[40px] inline-flex items-center justify-center"
+                      className="ios-btn ios-btn-secondary rounded-md text-xs font-semibold min-h-[40px] inline-flex items-center justify-center"
                     >
                       <ExternalLink className="w-3.5 h-3.5" />
                       <span>Open in New Tab</span>
@@ -563,7 +563,7 @@ export const MediaDownloaderPage: React.FC = () => {
           {/* 2. Picker / Carousel Album Result */}
           {result.status === 'picker' && result.picker && (
             <div className="space-y-3">
-              <div className="flex flex-wrap items-center justify-between gap-2 p-3 rounded-[12px] bg-subtle/50 border border-border-subtle">
+              <div className="flex flex-wrap items-center justify-between gap-2 p-3 rounded-md bg-subtle/50 border border-border-subtle">
                 <div className="flex items-center space-x-2">
                   <Layers className="w-4 h-4 text-accent-primary" />
                   <span className="text-xs font-semibold text-ink">
@@ -575,7 +575,7 @@ export const MediaDownloaderPage: React.FC = () => {
                   {result.audioUrl && (
                     <button
                       onClick={() => handleDownload(result.audioUrl!, result.audioFilename || 'album-soundtrack.mp3', 'album-audio')}
-                      className="ios-btn ios-btn-secondary rounded-[8px] text-xs font-medium px-3 py-1.5 min-h-[34px]"
+                      className="ios-btn ios-btn-secondary rounded-sm text-xs font-medium px-3 py-1.5 min-h-[34px]"
                     >
                       <Music className="w-3 h-3 text-accent-primary" />
                       <span>Download Audio Track</span>
@@ -585,7 +585,7 @@ export const MediaDownloaderPage: React.FC = () => {
                   <button
                     onClick={() => handleDownloadAllPicker(result.picker!)}
                     disabled={downloadingItem === 'all-picker'}
-                    className="ios-btn ios-btn-primary rounded-[8px] text-xs font-semibold px-3 py-1.5 min-h-[34px]"
+                    className="ios-btn ios-btn-primary rounded-sm text-xs font-semibold px-3 py-1.5 min-h-[34px]"
                   >
                     {downloadingItem === 'all-picker' ? (
                       <>
@@ -607,7 +607,7 @@ export const MediaDownloaderPage: React.FC = () => {
                 {result.picker.map((item, idx) => (
                   <div
                     key={idx}
-                    className="group relative rounded-[14px] border border-border-subtle bg-surface overflow-hidden flex flex-col justify-between shadow-sm"
+                    className="group relative rounded-lg border border-border-subtle bg-surface overflow-hidden flex flex-col justify-between shadow-sm"
                   >
                     <div className="aspect-square w-full bg-black flex items-center justify-center overflow-hidden">
                       {item.type === 'video' ? (
@@ -681,7 +681,7 @@ export const MediaDownloaderPage: React.FC = () => {
                 className="p-3.5 flex items-center justify-between hover:bg-subtle/40 transition-colors text-xs min-h-[52px]"
               >
                 <div className="flex items-center space-x-3.5 min-w-0 pr-3">
-                  <div className="w-9 h-9 rounded-[10px] bg-accent-primary/10 text-accent-primary flex items-center justify-center flex-shrink-0">
+                  <div className="w-9 h-9 rounded-md bg-accent-primary/10 text-accent-primary flex items-center justify-center flex-shrink-0">
                     {item.format === 'audio' ? (
                       <Music className="w-4 h-4" />
                     ) : (
@@ -771,7 +771,7 @@ export const MediaDownloaderPage: React.FC = () => {
             role="dialog"
             aria-modal="true"
             aria-labelledby="media-settings-modal-title"
-            className="w-full max-w-md rounded-[20px] bg-elevated/95 backdrop-blur-2xl border border-border-subtle p-6 space-y-4 shadow-2xl"
+            className="w-full max-w-md rounded-xl bg-elevated/95 backdrop-blur-2xl border border-border-subtle p-6 space-y-4 shadow-2xl"
           >
             <div className="flex items-center justify-between border-b border-border-subtle pb-3">
               <div className="flex items-center space-x-2">
@@ -804,7 +804,7 @@ export const MediaDownloaderPage: React.FC = () => {
                   value={customInstance}
                   onChange={(e) => setCustomInstance(e.target.value)}
                   placeholder="https://my-cobalt.example.com"
-                  className="w-full px-3 py-2 text-xs bg-surface border border-border-default rounded-[10px] text-ink placeholder:text-ink-muted focus:outline-none focus:ring-2 focus:ring-accent-primary/20 focus:border-accent-primary min-h-[44px]"
+                  className="w-full px-3 py-2 text-xs bg-surface border border-border-default rounded-md text-ink placeholder:text-ink-muted focus:outline-none focus:ring-2 focus:ring-accent-primary/20 focus:border-accent-primary min-h-[44px]"
                 />
               </div>
 
@@ -818,11 +818,11 @@ export const MediaDownloaderPage: React.FC = () => {
                   value={customApiKey}
                   onChange={(e) => setCustomApiKey(e.target.value)}
                   placeholder="Bearer token or API key for protected instances"
-                  className="w-full px-3 py-2 text-xs bg-surface border border-border-default rounded-[10px] text-ink placeholder:text-ink-muted focus:outline-none focus:ring-2 focus:ring-accent-primary/20 focus:border-accent-primary min-h-[44px]"
+                  className="w-full px-3 py-2 text-xs bg-surface border border-border-default rounded-md text-ink placeholder:text-ink-muted focus:outline-none focus:ring-2 focus:ring-accent-primary/20 focus:border-accent-primary min-h-[44px]"
                 />
               </div>
 
-              <div className="p-3.5 rounded-[12px] bg-subtle/60 border border-border-subtle text-[11px] space-y-1.5">
+              <div className="p-3.5 rounded-md bg-subtle/60 border border-border-subtle text-[11px] space-y-1.5">
                 <span className="font-semibold text-ink">Default Fallback Instances:</span>
                 <ul className="text-ink-muted list-disc list-inside space-y-0.5">
                   {DEFAULT_COBALT_INSTANCES.map((inst, i) => (
@@ -832,7 +832,7 @@ export const MediaDownloaderPage: React.FC = () => {
               </div>
 
               {configSaved && (
-                <div className="p-2.5 rounded-[10px] bg-status-success/10 border border-status-success/30 text-status-success text-xs font-semibold flex items-center space-x-1.5">
+                <div className="p-2.5 rounded-md bg-status-success/10 border border-status-success/30 text-status-success text-xs font-semibold flex items-center space-x-1.5">
                   <Check className="w-3.5 h-3.5" />
                   <span>Instance configuration saved!</span>
                 </div>
@@ -853,14 +853,14 @@ export const MediaDownloaderPage: React.FC = () => {
                     setShowConfigModal(false);
                   }, 800);
                 }}
-                className="ios-btn ios-btn-secondary rounded-[10px] text-xs font-semibold py-2 px-3.5"
+                className="ios-btn ios-btn-secondary rounded-md text-xs font-semibold py-2 px-3.5"
               >
                 Reset to Default
               </button>
               <button
                 type="button"
                 onClick={handleSaveConfig}
-                className="ios-btn ios-btn-primary rounded-[10px] text-xs font-semibold py-2 px-4 shadow-sm"
+                className="ios-btn ios-btn-primary rounded-md text-xs font-semibold py-2 px-4 shadow-sm"
               >
                 Save Settings
               </button>

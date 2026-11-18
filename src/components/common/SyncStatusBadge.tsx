@@ -176,11 +176,11 @@ export const SyncStatusBadge: React.FC<SyncStatusBadgeProps> = ({ onOpenAuthModa
         <div
           role="dialog"
           aria-label="Synchronization details"
-          className="absolute right-0 mt-2 w-80 bg-elevated/95 backdrop-blur-xl border border-border-subtle rounded-[16px] p-4 z-50 text-xs shadow-xl animate-in fade-in zoom-in-95 duration-150"
+          className="absolute right-0 mt-2 w-80 bg-elevated/95 backdrop-blur-xl border border-border-subtle rounded-lg p-4 z-50 text-xs shadow-xl animate-in fade-in zoom-in-95 duration-150"
         >
           <div className="flex items-center justify-between font-semibold text-ink mb-3 pb-2.5 border-b border-border-subtle">
             <div className="flex items-center space-x-2">
-              <div className="w-6 h-6 rounded-[8px] bg-accent-primary/10 text-accent-primary flex items-center justify-center">
+              <div className="w-6 h-6 rounded-sm bg-accent-primary/10 text-accent-primary flex items-center justify-center">
                 <Cloud className="w-3.5 h-3.5" />
               </div>
               <span className="font-semibold text-[13px]">Synchronization Center</span>
@@ -207,7 +207,7 @@ export const SyncStatusBadge: React.FC<SyncStatusBadgeProps> = ({ onOpenAuthModa
           </div>
 
           {syncError && (
-            <div className="mb-3 p-2.5 bg-status-danger/10 border border-status-danger/30 rounded-[10px] text-status-danger text-xs flex items-start justify-between space-x-2">
+            <div className="mb-3 p-2.5 bg-status-danger/10 border border-status-danger/30 rounded-md text-status-danger text-xs flex items-start justify-between space-x-2">
               <div className="flex items-start space-x-2">
                 <AlertTriangle className="w-4 h-4 text-status-danger flex-shrink-0 mt-0.5" />
                 <div>
@@ -281,7 +281,7 @@ export const SyncStatusBadge: React.FC<SyncStatusBadgeProps> = ({ onOpenAuthModa
               <p className="text-ink-secondary text-[12px] leading-relaxed">
                 You are currently in <strong>Guest Mode</strong>. All your notes, tasks, habits, expenses, and snippets are saved locally in this browser.
               </p>
-              <div className="p-2.5 rounded-[10px] bg-subtle/70 border border-border-subtle text-ink text-[12px] flex items-center space-x-2">
+              <div className="p-2.5 rounded-md bg-subtle/70 border border-border-subtle text-ink text-[12px] flex items-center space-x-2">
                 <Database className="w-4 h-4 flex-shrink-0 text-accent-primary" />
                 <span>Link your account to backup and sync your guest items to Cloud Firestore!</span>
               </div>
@@ -293,7 +293,7 @@ export const SyncStatusBadge: React.FC<SyncStatusBadgeProps> = ({ onOpenAuthModa
                   onOpenAuthModal();
                 }}
                 data-testid="link-account-btn"
-                className="ios-btn ios-btn-primary w-full py-2 rounded-[10px] text-xs font-semibold"
+                className="ios-btn ios-btn-primary w-full py-2 rounded-md text-xs font-semibold"
               >
                 Sign In / Link Account
               </button>

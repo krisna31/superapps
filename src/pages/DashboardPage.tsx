@@ -81,7 +81,7 @@ export const DashboardPage: React.FC = () => {
   }, [expenses]);
 
   const appCards = [
-    { code: '01', title: 'Tasks (Kanban)', desc: `${pendingTasks} active items pending`, path: '/tasks', icon: CheckSquare, color: 'bg-accent-primary' },
+    { code: '01', title: 'Tasks (Kanban)', desc: `${pendingTasks} active items pending`, path: '/tasks', icon: CheckSquare, color: 'bg-accent-primary text-on-accent' },
     { code: '02', title: 'Notes Vault', desc: `${notes.length} markdown notes stored`, path: '/notes', icon: FileText, color: 'bg-amber-500' },
     { code: '03', title: 'Daily Habits', desc: `${completedHabitsToday}/${habits.length} routines done today`, path: '/habits', icon: Flame, color: 'bg-rose-500' },
     { code: '04', title: 'Expenses & Budget', desc: `Net: Rp ${netBalance.toLocaleString('id-ID')}`, path: '/expenses', icon: Wallet, color: 'bg-emerald-600' },
@@ -105,13 +105,13 @@ export const DashboardPage: React.FC = () => {
             Welcome, {user?.displayName || 'Workspace Owner'}
           </h1>
           <p className="text-xs sm:text-sm text-ink-secondary mt-1 max-w-xl leading-relaxed">
-            Your unified Apple HIG productivity studio and developer cockpit with real-time cloud sync.
+            Your unified multi-theme productivity studio and developer cockpit with real-time cloud sync.
           </p>
         </div>
 
         {/* Quick Password Tool Card */}
-        <div className="p-3 bg-subtle/70 rounded-[12px] border border-border-subtle flex items-center space-x-3 self-start md:self-auto shadow-sm">
-          <div className="w-8 h-8 rounded-[8px] bg-accent-primary/10 text-accent-primary flex items-center justify-center flex-shrink-0">
+        <div className="p-3 bg-subtle/70 rounded-md border border-border-subtle flex items-center space-x-3 self-start md:self-auto shadow-sm">
+          <div className="w-8 h-8 rounded-sm bg-accent-primary/10 text-accent-primary flex items-center justify-center flex-shrink-0">
             <KeyRound className="w-4 h-4" />
           </div>
           <div>
@@ -155,7 +155,7 @@ export const DashboardPage: React.FC = () => {
           >
             <div className="flex items-center justify-between text-xs">
               <span className="text-ink-secondary font-medium">Tasks to Do</span>
-              <div className="w-7 h-7 rounded-[8px] bg-accent-primary/10 text-accent-primary flex items-center justify-center">
+              <div className="w-7 h-7 rounded-sm bg-accent-primary/10 text-accent-primary flex items-center justify-center">
                 <CheckSquare className="w-3.5 h-3.5" />
               </div>
             </div>
@@ -171,7 +171,7 @@ export const DashboardPage: React.FC = () => {
           >
             <div className="flex items-center justify-between text-xs">
               <span className="text-ink-secondary font-medium">Active Notes</span>
-              <div className="w-7 h-7 rounded-[8px] bg-amber-500/10 text-amber-500 flex items-center justify-center">
+              <div className="w-7 h-7 rounded-sm bg-amber-500/10 text-amber-500 flex items-center justify-center">
                 <FileText className="w-3.5 h-3.5" />
               </div>
             </div>
@@ -187,7 +187,7 @@ export const DashboardPage: React.FC = () => {
           >
             <div className="flex items-center justify-between text-xs">
               <span className="text-ink-secondary font-medium">Habit Streaks</span>
-              <div className="w-7 h-7 rounded-[8px] bg-rose-500/10 text-rose-500 flex items-center justify-center">
+              <div className="w-7 h-7 rounded-sm bg-rose-500/10 text-rose-500 flex items-center justify-center">
                 <Flame className="w-3.5 h-3.5" />
               </div>
             </div>
@@ -203,7 +203,7 @@ export const DashboardPage: React.FC = () => {
           >
             <div className="flex items-center justify-between text-xs">
               <span className="text-ink-secondary font-medium">Net Balance</span>
-              <div className="w-7 h-7 rounded-[8px] bg-emerald-500/10 text-emerald-500 flex items-center justify-center">
+              <div className="w-7 h-7 rounded-sm bg-emerald-500/10 text-emerald-500 flex items-center justify-center">
                 <Wallet className="w-3.5 h-3.5" />
               </div>
             </div>
@@ -231,7 +231,7 @@ export const DashboardPage: React.FC = () => {
               >
                 <div>
                   <div className="flex items-center justify-between mb-3">
-                    <div className={`w-11 h-11 rounded-[12px] ${card.color} text-white flex items-center justify-center shadow-sm transition-transform duration-fast group-hover:scale-105`}>
+                    <div className={`w-11 h-11 rounded-md ${card.color.includes('text-') ? card.color : `${card.color} text-white`} flex items-center justify-center shadow-sm transition-transform duration-fast group-hover:scale-105`}>
                       <Icon className="w-5 h-5" />
                     </div>
                     <span className="text-[11px] font-mono text-ink-muted opacity-60">

@@ -149,7 +149,7 @@ export const TasksPage: React.FC = () => {
 
         <button
           onClick={() => setIsModalOpen(true)}
-          className="ios-btn ios-btn-primary rounded-[10px] self-start sm:self-auto text-xs font-semibold min-h-[40px] px-4"
+          className="ios-btn ios-btn-primary rounded-md self-start sm:self-auto text-xs font-semibold min-h-[40px] px-4"
         >
           <Plus className="w-4 h-4" />
           <span>New Task</span>
@@ -231,7 +231,7 @@ export const TasksPage: React.FC = () => {
 
               <div className="space-y-2.5 flex-1 overflow-y-auto max-h-[600px] pr-0.5">
                 {colTasks.length === 0 ? (
-                  <div className="py-12 text-center text-ink-muted text-xs border border-dashed border-border-default rounded-[12px] bg-canvas/30">
+                  <div className="py-12 text-center text-ink-muted text-xs border border-dashed border-border-default rounded-md bg-canvas/30">
                     Drop tasks here
                   </div>
                 ) : (
@@ -248,7 +248,7 @@ export const TasksPage: React.FC = () => {
                         setDraggedTaskId(null);
                         setDragOverColumn(null);
                       }}
-                      className={`p-3.5 bg-surface rounded-[14px] border border-border-subtle hover:border-accent-primary/40 hover:shadow-md transition-all duration-fast flex flex-col justify-between space-y-2.5 cursor-grab active:cursor-grabbing shadow-sm ${
+                      className={`p-3.5 bg-surface rounded-lg border border-border-subtle hover:border-accent-primary/40 hover:shadow-md transition-all duration-fast flex flex-col justify-between space-y-2.5 cursor-grab active:cursor-grabbing shadow-sm ${
                         draggedTaskId === t.id ? 'opacity-40 border-dashed' : ''
                       }`}
                     >
@@ -313,7 +313,7 @@ export const TasksPage: React.FC = () => {
             aria-modal="true"
             aria-labelledby="new-task-modal-title"
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-sm bg-elevated/95 backdrop-blur-2xl border border-border-subtle rounded-[20px] p-6 shadow-2xl"
+            className="w-full max-w-sm bg-elevated/95 backdrop-blur-2xl border border-border-subtle rounded-xl p-6 shadow-2xl"
           >
             <div className="flex items-center justify-between mb-4 pb-2.5 border-b border-border-subtle">
               <div>
@@ -344,7 +344,7 @@ export const TasksPage: React.FC = () => {
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
                   placeholder="e.g. Implement WebAuthn passkey unlock"
-                  className="w-full px-3 py-2 text-xs rounded-[10px] border border-border-default bg-surface text-ink placeholder:text-ink-muted focus:outline-none focus:ring-2 focus:ring-accent-primary/20 focus:border-accent-primary min-h-[44px]"
+                  className="w-full px-3 py-2 text-xs rounded-md border border-border-default bg-surface text-ink placeholder:text-ink-muted focus:outline-none focus:ring-2 focus:ring-accent-primary/20 focus:border-accent-primary min-h-[44px]"
                 />
               </div>
 
@@ -358,7 +358,7 @@ export const TasksPage: React.FC = () => {
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
                   placeholder="Task context, checklist, or acceptance criteria..."
-                  className="w-full px-3 py-2 text-xs rounded-[10px] border border-border-default bg-surface text-ink placeholder:text-ink-muted focus:outline-none focus:ring-2 focus:ring-accent-primary/20 focus:border-accent-primary"
+                  className="w-full px-3 py-2 text-xs rounded-md border border-border-default bg-surface text-ink placeholder:text-ink-muted focus:outline-none focus:ring-2 focus:ring-accent-primary/20 focus:border-accent-primary"
                 />
               </div>
 
@@ -371,7 +371,7 @@ export const TasksPage: React.FC = () => {
                     id="task-priority-select"
                     value={priority}
                     onChange={(e) => setPriority(e.target.value as TaskPriority)}
-                    className="w-full px-3 py-2 text-xs rounded-[10px] border border-border-default bg-surface text-ink font-medium focus:outline-none focus:ring-2 focus:ring-accent-primary/20 min-h-[44px]"
+                    className="w-full px-3 py-2 text-xs rounded-md border border-border-default bg-surface text-ink font-medium focus:outline-none focus:ring-2 focus:ring-accent-primary/20 min-h-[44px]"
                   >
                     <option value="low">Low</option>
                     <option value="medium">Medium</option>
@@ -389,7 +389,7 @@ export const TasksPage: React.FC = () => {
                     type="date"
                     value={dueDate}
                     onChange={(e) => setDueDate(e.target.value)}
-                    className="w-full px-3 py-2 text-xs rounded-[10px] border border-border-default bg-surface text-ink focus:outline-none focus:ring-2 focus:ring-accent-primary/20 min-h-[44px]"
+                    className="w-full px-3 py-2 text-xs rounded-md border border-border-default bg-surface text-ink focus:outline-none focus:ring-2 focus:ring-accent-primary/20 min-h-[44px]"
                   />
                 </div>
               </div>
@@ -397,7 +397,7 @@ export const TasksPage: React.FC = () => {
               <div className="pt-2">
                 <button
                   type="submit"
-                  className="ios-btn ios-btn-primary w-full py-2.5 rounded-[10px] text-xs font-semibold shadow-sm min-h-[44px]"
+                  className="ios-btn ios-btn-primary w-full py-2.5 rounded-md text-xs font-semibold shadow-sm min-h-[44px]"
                 >
                   <Plus className="w-4 h-4" />
                   <span>Create Task</span>

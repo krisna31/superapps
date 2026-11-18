@@ -199,7 +199,7 @@ export const SwissKnifePage: React.FC = () => {
       </div>
 
       {/* Tabs navigation: iOS Segmented Control */}
-      <div role="tablist" aria-label="SwissKnife developer tools" className="ios-segmented p-1 bg-subtle/80 rounded-[12px] border border-border-subtle flex overflow-x-auto gap-1">
+      <div role="tablist" aria-label="SwissKnife developer tools" className="ios-segmented p-1 bg-subtle/80 rounded-md border border-border-subtle flex overflow-x-auto gap-1">
         {tabs.map((tab) => {
           const Icon = tab.icon;
           const isActive = activeTab === tab.id;
@@ -209,7 +209,7 @@ export const SwissKnifePage: React.FC = () => {
               role="tab"
               aria-selected={isActive}
               onClick={() => setActiveTab(tab.id)}
-              className={`flex items-center space-x-1.5 px-3 py-2 text-xs rounded-[8px] whitespace-nowrap transition-all duration-150 min-h-[36px] font-medium ${
+              className={`flex items-center space-x-1.5 px-3 py-2 text-xs rounded-sm whitespace-nowrap transition-all duration-150 min-h-[36px] font-medium ${
                 isActive
                   ? 'bg-surface text-ink shadow-ios-sm font-semibold'
                   : 'text-ink-secondary hover:text-ink hover:bg-surface/50'
@@ -231,20 +231,20 @@ export const SwissKnifePage: React.FC = () => {
               <label className="block text-xs font-semibold text-ink mb-1.5">
                 Generated Password
               </label>
-              <div className="flex items-center space-x-2 p-3 bg-canvas border border-border-subtle rounded-[12px]">
+              <div className="flex items-center space-x-2 p-3 bg-canvas border border-border-subtle rounded-md">
                 <span className="font-mono text-sm font-semibold text-accent-primary flex-1 truncate select-all tabular-nums">
                   {generatedPass}
                 </span>
                 <button
                   onClick={() => copyToClipboard(generatedPass, 'pass')}
-                  className="p-2 rounded-[8px] bg-surface border border-border-subtle text-ink-secondary hover:text-ink hover:bg-subtle transition-all"
+                  className="p-2 rounded-sm bg-surface border border-border-subtle text-ink-secondary hover:text-ink hover:bg-subtle transition-all"
                   title="Copy password"
                 >
                   {copiedKey === 'pass' ? <Check className="w-4 h-4 text-status-success" /> : <Copy className="w-4 h-4" />}
                 </button>
                 <button
                   onClick={generatePassword}
-                  className="p-2 rounded-[8px] bg-surface border border-border-subtle text-ink-secondary hover:text-ink hover:bg-subtle transition-all"
+                  className="p-2 rounded-sm bg-surface border border-border-subtle text-ink-secondary hover:text-ink hover:bg-subtle transition-all"
                   title="Regenerate"
                 >
                   <RefreshCw className="w-4 h-4" />
@@ -253,7 +253,7 @@ export const SwissKnifePage: React.FC = () => {
             </div>
 
             {/* Slider */}
-            <div className="p-3.5 bg-subtle/30 rounded-[12px] border border-border-subtle">
+            <div className="p-3.5 bg-subtle/30 rounded-md border border-border-subtle">
               <div className="flex justify-between text-xs mb-2">
                 <label htmlFor="swissknife-pass-length" className="text-ink font-semibold">Length</label>
                 <span className="font-bold text-accent-primary tabular-nums font-mono">{passLength} characters</span>
@@ -271,7 +271,7 @@ export const SwissKnifePage: React.FC = () => {
 
             {/* Checkboxes: iOS Grouped List */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
-              <label className="flex items-center space-x-2.5 cursor-pointer p-3 bg-subtle/40 hover:bg-subtle/70 rounded-[10px] border border-border-subtle transition-colors">
+              <label className="flex items-center space-x-2.5 cursor-pointer p-3 bg-subtle/40 hover:bg-subtle/70 rounded-md border border-border-subtle transition-colors">
                 <input
                   type="checkbox"
                   checked={passUpper}
@@ -280,7 +280,7 @@ export const SwissKnifePage: React.FC = () => {
                 />
                 <span className="font-medium text-ink">Uppercase (A-Z)</span>
               </label>
-              <label className="flex items-center space-x-2.5 cursor-pointer p-3 bg-subtle/40 hover:bg-subtle/70 rounded-[10px] border border-border-subtle transition-colors">
+              <label className="flex items-center space-x-2.5 cursor-pointer p-3 bg-subtle/40 hover:bg-subtle/70 rounded-md border border-border-subtle transition-colors">
                 <input
                   type="checkbox"
                   checked={passLower}
@@ -289,7 +289,7 @@ export const SwissKnifePage: React.FC = () => {
                 />
                 <span className="font-medium text-ink">Lowercase (a-z)</span>
               </label>
-              <label className="flex items-center space-x-2.5 cursor-pointer p-3 bg-subtle/40 hover:bg-subtle/70 rounded-[10px] border border-border-subtle transition-colors">
+              <label className="flex items-center space-x-2.5 cursor-pointer p-3 bg-subtle/40 hover:bg-subtle/70 rounded-md border border-border-subtle transition-colors">
                 <input
                   type="checkbox"
                   checked={passNums}
@@ -298,7 +298,7 @@ export const SwissKnifePage: React.FC = () => {
                 />
                 <span className="font-medium text-ink">Numbers (0-9)</span>
               </label>
-              <label className="flex items-center space-x-2.5 cursor-pointer p-3 bg-subtle/40 hover:bg-subtle/70 rounded-[10px] border border-border-subtle transition-colors">
+              <label className="flex items-center space-x-2.5 cursor-pointer p-3 bg-subtle/40 hover:bg-subtle/70 rounded-md border border-border-subtle transition-colors">
                 <input
                   type="checkbox"
                   checked={passSyms}
@@ -318,13 +318,13 @@ export const SwissKnifePage: React.FC = () => {
               <div className="flex items-center space-x-2">
                 <button
                   onClick={() => formatJson(2)}
-                  className="ios-btn ios-btn-primary rounded-[10px] text-xs font-semibold py-2 px-3.5 min-h-[36px]"
+                  className="ios-btn ios-btn-primary rounded-md text-xs font-semibold py-2 px-3.5 min-h-[36px]"
                 >
                   Beautify (2 Spaces)
                 </button>
                 <button
                   onClick={minifyJson}
-                  className="ios-btn ios-btn-secondary rounded-[10px] text-xs font-medium py-2 px-3.5 min-h-[36px]"
+                  className="ios-btn ios-btn-secondary rounded-md text-xs font-medium py-2 px-3.5 min-h-[36px]"
                 >
                   Minify
                 </button>
@@ -333,7 +333,7 @@ export const SwissKnifePage: React.FC = () => {
               {jsonOutput && (
                 <button
                   onClick={() => copyToClipboard(jsonOutput, 'json')}
-                  className="flex items-center space-x-1.5 text-xs text-accent-primary hover:opacity-80 font-semibold px-2 py-1 rounded-[8px]"
+                  className="flex items-center space-x-1.5 text-xs text-accent-primary hover:opacity-80 font-semibold px-2 py-1 rounded-sm"
                 >
                   {copiedKey === 'json' ? <Check className="w-3.5 h-3.5 text-status-success" /> : <Copy className="w-3.5 h-3.5" />}
                   <span>Copy Result</span>
@@ -342,7 +342,7 @@ export const SwissKnifePage: React.FC = () => {
             </div>
 
             {jsonError && (
-              <div className="p-3 bg-status-danger/10 border border-status-danger/30 rounded-[10px] text-status-danger text-xs flex items-center space-x-2">
+              <div className="p-3 bg-status-danger/10 border border-status-danger/30 rounded-md text-status-danger text-xs flex items-center space-x-2">
                 <AlertCircle className="w-4 h-4 flex-shrink-0" />
                 <span className="font-medium">{jsonError}</span>
               </div>
@@ -356,7 +356,7 @@ export const SwissKnifePage: React.FC = () => {
                   rows={10}
                   value={jsonInput}
                   onChange={(e) => setJsonInput(e.target.value)}
-                  className="w-full p-3 font-mono text-xs bg-canvas border border-border-subtle rounded-[12px] text-ink focus:outline-none focus:ring-2 focus:ring-accent-primary/20 focus:border-accent-primary tabular-nums leading-relaxed"
+                  className="w-full p-3 font-mono text-xs bg-canvas border border-border-subtle rounded-md text-ink focus:outline-none focus:ring-2 focus:ring-accent-primary/20 focus:border-accent-primary tabular-nums leading-relaxed"
                 />
               </div>
 
@@ -368,7 +368,7 @@ export const SwissKnifePage: React.FC = () => {
                   rows={10}
                   value={jsonOutput}
                   placeholder="Output will appear here after formatting..."
-                  className="w-full p-3 font-mono text-xs bg-canvas/70 border border-border-subtle rounded-[12px] text-accent-primary focus:outline-none tabular-nums leading-relaxed"
+                  className="w-full p-3 font-mono text-xs bg-canvas/70 border border-border-subtle rounded-md text-accent-primary focus:outline-none tabular-nums leading-relaxed"
                 />
               </div>
             </div>
@@ -378,10 +378,10 @@ export const SwissKnifePage: React.FC = () => {
         {/* 3. BASE64 */}
         {activeTab === 'base64' && (
           <div className="space-y-3.5 max-w-xl">
-            <div className="ios-segmented p-1 bg-subtle/80 rounded-[10px] border border-border-subtle inline-flex gap-1">
+            <div className="ios-segmented p-1 bg-subtle/80 rounded-md border border-border-subtle inline-flex gap-1">
               <button
                 onClick={() => setB64Mode('encode')}
-                className={`px-3 py-1.5 text-xs rounded-[6px] font-medium transition-all ${
+                className={`px-3 py-1.5 text-xs rounded-xs font-medium transition-all ${
                   b64Mode === 'encode'
                     ? 'bg-surface text-ink shadow-ios-sm font-semibold'
                     : 'text-ink-secondary hover:text-ink'
@@ -391,7 +391,7 @@ export const SwissKnifePage: React.FC = () => {
               </button>
               <button
                 onClick={() => setB64Mode('decode')}
-                className={`px-3 py-1.5 text-xs rounded-[6px] font-medium transition-all ${
+                className={`px-3 py-1.5 text-xs rounded-xs font-medium transition-all ${
                   b64Mode === 'decode'
                     ? 'bg-surface text-ink shadow-ios-sm font-semibold'
                     : 'text-ink-secondary hover:text-ink'
@@ -408,12 +408,12 @@ export const SwissKnifePage: React.FC = () => {
                 rows={4}
                 value={b64Text}
                 onChange={(e) => setB64Text(e.target.value)}
-                className="w-full p-3 font-mono text-xs bg-canvas border border-border-subtle rounded-[12px] text-ink focus:outline-none focus:ring-2 focus:ring-accent-primary/20 focus:border-accent-primary leading-relaxed"
+                className="w-full p-3 font-mono text-xs bg-canvas border border-border-subtle rounded-md text-ink focus:outline-none focus:ring-2 focus:ring-accent-primary/20 focus:border-accent-primary leading-relaxed"
               />
             </div>
 
             {b64Error ? (
-              <div className="text-xs text-status-danger font-medium p-2.5 bg-status-danger/10 border border-status-danger/20 rounded-[10px]">{b64Error}</div>
+              <div className="text-xs text-status-danger font-medium p-2.5 bg-status-danger/10 border border-status-danger/20 rounded-md">{b64Error}</div>
             ) : (
               <div>
                 <div className="flex justify-between items-center mb-1.5">
@@ -431,7 +431,7 @@ export const SwissKnifePage: React.FC = () => {
                   readOnly
                   rows={4}
                   value={b64Result}
-                  className="w-full p-3 font-mono text-xs bg-canvas/70 border border-border-subtle rounded-[12px] text-accent-primary focus:outline-none leading-relaxed"
+                  className="w-full p-3 font-mono text-xs bg-canvas/70 border border-border-subtle rounded-md text-accent-primary focus:outline-none leading-relaxed"
                 />
               </div>
             )}
@@ -444,12 +444,12 @@ export const SwissKnifePage: React.FC = () => {
             <div className="flex items-center justify-between pb-3 border-b border-border-subtle">
               <div className="flex items-center space-x-2">
                 <span className="text-xs text-ink font-semibold">Count:</span>
-                <div className="ios-segmented p-0.5 bg-subtle/80 rounded-[8px] border border-border-subtle flex gap-1">
+                <div className="ios-segmented p-0.5 bg-subtle/80 rounded-sm border border-border-subtle flex gap-1">
                   {[1, 5, 10].map((c) => (
                     <button
                       key={c}
                       onClick={() => setUuidCount(c)}
-                      className={`px-3 py-1 text-xs rounded-[6px] font-medium transition-all ${
+                      className={`px-3 py-1 text-xs rounded-xs font-medium transition-all ${
                         uuidCount === c
                           ? 'bg-surface text-ink shadow-ios-sm font-semibold'
                           : 'text-ink-secondary hover:text-ink'
@@ -464,14 +464,14 @@ export const SwissKnifePage: React.FC = () => {
               <div className="flex items-center space-x-2">
                 <button
                   onClick={generateUuids}
-                  className="p-2 rounded-[8px] bg-surface border border-border-subtle text-ink-secondary hover:text-ink hover:bg-subtle transition-all"
+                  className="p-2 rounded-sm bg-surface border border-border-subtle text-ink-secondary hover:text-ink hover:bg-subtle transition-all"
                   title="Generate new batch"
                 >
                   <RefreshCw className="w-3.5 h-3.5" />
                 </button>
                 <button
                   onClick={() => copyToClipboard(uuidBatch.join('\n'), 'all_uuids')}
-                  className="ios-btn ios-btn-primary rounded-[8px] text-xs font-semibold py-1.5 px-3 min-h-[32px]"
+                  className="ios-btn ios-btn-primary rounded-sm text-xs font-semibold py-1.5 px-3 min-h-[32px]"
                 >
                   {copiedKey === 'all_uuids' ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
                   <span>Copy All</span>
@@ -483,12 +483,12 @@ export const SwissKnifePage: React.FC = () => {
               {uuidBatch.map((id, index) => (
                 <div
                   key={index}
-                  className="flex items-center justify-between p-3 bg-canvas border border-border-subtle rounded-[10px]"
+                  className="flex items-center justify-between p-3 bg-canvas border border-border-subtle rounded-md"
                 >
                   <span className="text-xs font-mono text-ink select-all tabular-nums font-semibold">{id}</span>
                   <button
                     onClick={() => copyToClipboard(id, `uuid-${index}`)}
-                    className="p-1.5 rounded-[6px] bg-surface border border-border-subtle text-ink-secondary hover:text-ink hover:bg-subtle transition-all"
+                    className="p-1.5 rounded-xs bg-surface border border-border-subtle text-ink-secondary hover:text-ink hover:bg-subtle transition-all"
                   >
                     {copiedKey === `uuid-${index}` ? <Check className="w-3.5 h-3.5 text-status-success" /> : <Copy className="w-3.5 h-3.5" />}
                   </button>
@@ -508,7 +508,7 @@ export const SwissKnifePage: React.FC = () => {
                 type="text"
                 value={hashInput}
                 onChange={(e) => setHashInput(e.target.value)}
-                className="w-full px-3 py-2 text-xs bg-canvas border border-border-subtle rounded-[10px] text-ink focus:outline-none focus:ring-2 focus:ring-accent-primary/20 focus:border-accent-primary min-h-[38px]"
+                className="w-full px-3 py-2 text-xs bg-canvas border border-border-subtle rounded-md text-ink focus:outline-none focus:ring-2 focus:ring-accent-primary/20 focus:border-accent-primary min-h-[38px]"
               />
             </div>
 
@@ -524,7 +524,7 @@ export const SwissKnifePage: React.FC = () => {
                     <span>Copy</span>
                   </button>
                 </div>
-                <div className="p-3 bg-canvas border border-border-subtle rounded-[10px] text-xs font-mono text-accent-primary break-all select-all tabular-nums font-medium">
+                <div className="p-3 bg-canvas border border-border-subtle rounded-md text-xs font-mono text-accent-primary break-all select-all tabular-nums font-medium">
                   {sha256}
                 </div>
               </div>
@@ -540,7 +540,7 @@ export const SwissKnifePage: React.FC = () => {
                     <span>Copy</span>
                   </button>
                 </div>
-                <div className="p-3 bg-canvas border border-border-subtle rounded-[10px] text-xs font-mono text-accent-primary break-all select-all tabular-nums font-medium">
+                <div className="p-3 bg-canvas border border-border-subtle rounded-md text-xs font-mono text-accent-primary break-all select-all tabular-nums font-medium">
                   {sha1}
                 </div>
               </div>
@@ -559,7 +559,7 @@ export const SwissKnifePage: React.FC = () => {
                   type="text"
                   value={regexPattern}
                   onChange={(e) => setRegexPattern(e.target.value)}
-                  className="w-full px-3 py-2 text-xs font-mono bg-canvas border border-border-subtle rounded-[10px] text-ink focus:outline-none focus:ring-2 focus:ring-accent-primary/20 focus:border-accent-primary min-h-[38px]"
+                  className="w-full px-3 py-2 text-xs font-mono bg-canvas border border-border-subtle rounded-md text-ink focus:outline-none focus:ring-2 focus:ring-accent-primary/20 focus:border-accent-primary min-h-[38px]"
                 />
               </div>
               <div>
@@ -569,13 +569,13 @@ export const SwissKnifePage: React.FC = () => {
                   type="text"
                   value={regexFlags}
                   onChange={(e) => setRegexFlags(e.target.value)}
-                  className="w-full px-3 py-2 text-xs font-mono bg-canvas border border-border-subtle rounded-[10px] text-ink focus:outline-none focus:ring-2 focus:ring-accent-primary/20 focus:border-accent-primary min-h-[38px] font-semibold"
+                  className="w-full px-3 py-2 text-xs font-mono bg-canvas border border-border-subtle rounded-md text-ink focus:outline-none focus:ring-2 focus:ring-accent-primary/20 focus:border-accent-primary min-h-[38px] font-semibold"
                 />
               </div>
             </div>
 
             {regexError && (
-              <div className="p-3 bg-status-danger/10 border border-status-danger/30 rounded-[10px] text-status-danger text-xs font-medium">{regexError}</div>
+              <div className="p-3 bg-status-danger/10 border border-status-danger/30 rounded-md text-status-danger text-xs font-medium">{regexError}</div>
             )}
 
             <div>
@@ -585,7 +585,7 @@ export const SwissKnifePage: React.FC = () => {
                 rows={3}
                 value={regexText}
                 onChange={(e) => setRegexText(e.target.value)}
-                className="w-full p-3 text-xs font-mono bg-canvas border border-border-subtle rounded-[10px] text-ink focus:outline-none focus:ring-2 focus:ring-accent-primary/20 focus:border-accent-primary leading-relaxed"
+                className="w-full p-3 text-xs font-mono bg-canvas border border-border-subtle rounded-md text-ink focus:outline-none focus:ring-2 focus:ring-accent-primary/20 focus:border-accent-primary leading-relaxed"
               />
             </div>
 
@@ -595,7 +595,7 @@ export const SwissKnifePage: React.FC = () => {
                   Matches ({regexMatches.length})
                 </span>
               </div>
-              <div className="p-3.5 bg-canvas border border-border-subtle rounded-[10px] space-y-1.5">
+              <div className="p-3.5 bg-canvas border border-border-subtle rounded-md space-y-1.5">
                 {regexMatches.length === 0 ? (
                   <span className="text-xs text-ink-muted">No matches found.</span>
                 ) : (

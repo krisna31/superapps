@@ -217,7 +217,7 @@ export const NotesPage: React.FC = () => {
       if (line.startsWith('- [x] ') || line.startsWith('- [X] ')) {
         return (
           <div key={idx} className="flex items-center space-x-2 ml-1 my-1 text-xs text-ink-muted line-through">
-            <span className="w-4 h-4 rounded-full bg-accent-primary text-white flex items-center justify-center text-[10px] font-bold">✓</span>
+            <span className="w-4 h-4 rounded-full bg-accent-primary text-on-accent flex items-center justify-center text-[10px] font-bold">✓</span>
             <span>{renderInlineMarkdown(line.substring(6))}</span>
           </div>
         );
@@ -276,7 +276,7 @@ export const NotesPage: React.FC = () => {
 
         <button
           onClick={handleCreateNote}
-          className="ios-btn ios-btn-primary rounded-[10px] self-start sm:self-auto text-xs font-semibold min-h-[40px] px-4"
+          className="ios-btn ios-btn-primary rounded-md self-start sm:self-auto text-xs font-semibold min-h-[40px] px-4"
         >
           <Plus className="w-4 h-4" />
           <span>New Note</span>
@@ -307,7 +307,7 @@ export const NotesPage: React.FC = () => {
           {/* Notes list */}
           <div className="flex-1 overflow-y-auto space-y-1.5 max-h-[540px] pr-0.5">
             {filteredNotes.length === 0 ? (
-              <div className="py-12 text-center text-xs text-ink-muted border border-dashed border-border-default rounded-[12px]">
+              <div className="py-12 text-center text-xs text-ink-muted border border-dashed border-border-default rounded-md">
                 No notes found.
               </div>
             ) : (
@@ -317,7 +317,7 @@ export const NotesPage: React.FC = () => {
                   <div
                     key={note.id}
                     onClick={() => selectNote(note)}
-                    className={`p-3 rounded-[12px] cursor-pointer transition-all duration-fast border ${
+                    className={`p-3 rounded-md cursor-pointer transition-all duration-fast border ${
                       isSelected
                         ? 'bg-accent-primary/10 border-accent-primary/30 text-ink shadow-sm'
                         : 'bg-surface hover:bg-subtle/50 text-ink border-transparent hover:border-border-subtle'
@@ -418,7 +418,7 @@ export const NotesPage: React.FC = () => {
               </div>
 
               {/* Tags row */}
-              <div className="flex items-center space-x-2 py-2 text-xs border-b border-border-subtle bg-subtle/30 px-2.5 mt-2 rounded-[8px]">
+              <div className="flex items-center space-x-2 py-2 text-xs border-b border-border-subtle bg-subtle/30 px-2.5 mt-2 rounded-sm">
                 <Tag className="w-3.5 h-3.5 text-accent-primary flex-shrink-0" />
                 <input
                   type="text"
@@ -528,7 +528,7 @@ export const NotesPage: React.FC = () => {
               </p>
               <button
                 onClick={handleCreateNote}
-                className="ios-btn ios-btn-primary mt-4 rounded-[10px] text-xs font-semibold"
+                className="ios-btn ios-btn-primary mt-4 rounded-md text-xs font-semibold"
               >
                 Create First Note
               </button>

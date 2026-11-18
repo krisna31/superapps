@@ -167,6 +167,13 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({ isOpen
       icon: Plus,
       action: () => navigate('/shortlinks?create=true'),
     },
+    {
+      id: 'action-backup-restore',
+      title: 'Backup & Restore Workspace Data (JSON / Encrypted)',
+      category: 'Actions',
+      icon: ShieldCheck,
+      action: () => navigate('/settings'),
+    },
     ...allArchetypes.map((t) => ({
       id: `theme-archetype-${t.id}`,
       title: `Theme: ${t.name} (${t.badge})`,
@@ -253,7 +260,7 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({ isOpen
         role="dialog"
         aria-modal="true"
         aria-label="Command Palette"
-        className="w-full max-w-lg bg-elevated/95 backdrop-blur-2xl border border-border-subtle rounded-[20px] shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-150"
+        className="w-full max-w-lg bg-elevated/95 backdrop-blur-2xl border border-border-subtle rounded-xl shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-150"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center px-4 py-3 border-b border-border-subtle bg-subtle/50">
@@ -304,18 +311,18 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({ isOpen
                     onClose();
                   }}
                   onMouseEnter={() => setSelectedIndex(idx)}
-                  className={`w-full flex items-center justify-between px-3 py-2.5 text-left text-xs rounded-[10px] transition-colors duration-fast ${
+                  className={`w-full flex items-center justify-between px-3 py-2.5 text-left text-xs rounded-md transition-colors duration-fast ${
                     isSelected
-                      ? 'bg-accent-primary text-white font-medium shadow-sm'
+                      ? 'bg-accent-primary text-on-accent font-medium shadow-sm'
                       : 'text-ink hover:bg-subtle/80'
                   }`}
                 >
                   <div className="flex items-center space-x-3">
-                    <Icon className={`w-4 h-4 ${isSelected ? 'text-white' : 'text-ink-muted'}`} />
+                    <Icon className={`w-4 h-4 ${isSelected ? 'text-on-accent' : 'text-ink-muted'}`} />
                     <span className="font-medium">{cmd.title}</span>
                   </div>
                   <span className={`text-[11px] px-2 py-0.5 rounded-full font-medium ${
-                    isSelected ? 'bg-white/20 text-white' : 'bg-subtle text-ink-muted'
+                    isSelected ? 'bg-black/15 text-on-accent' : 'bg-subtle text-ink-muted'
                   }`}>
                     {cmd.category}
                   </span>

@@ -105,7 +105,7 @@ export const AuthLockPage: React.FC = () => {
       {/* Top Header */}
       <header className="w-full max-w-5xl mx-auto flex items-center justify-between border-b border-border-subtle pb-3">
         <div className="flex items-center space-x-3">
-          <div className="w-8 h-8 rounded-[10px] bg-accent-primary text-white flex items-center justify-center font-bold text-sm shadow-sm">
+          <div className="w-8 h-8 rounded-md bg-accent-primary text-on-accent flex items-center justify-center font-bold text-sm shadow-sm">
             S
           </div>
           <div>
@@ -140,7 +140,7 @@ export const AuthLockPage: React.FC = () => {
         <div className="w-full max-w-sm space-y-5">
           {/* Lock Icon & Status Header */}
           <div className="text-center space-y-2">
-            <div className="inline-flex p-3 rounded-[16px] bg-accent-primary/10 text-accent-primary mb-1 shadow-sm">
+            <div className="inline-flex p-3 rounded-lg bg-accent-primary/10 text-accent-primary mb-1 shadow-sm">
               <ShieldAlert className="w-7 h-7" />
             </div>
             <h1 className="text-2xl font-display font-bold tracking-tight text-ink">
@@ -151,9 +151,9 @@ export const AuthLockPage: React.FC = () => {
             </p>
           </div>
 
-          <div className="rounded-[20px] bg-elevated/95 backdrop-blur-2xl border border-border-subtle p-6 shadow-xl space-y-4">
+          <div className="rounded-xl bg-elevated/95 backdrop-blur-2xl border border-border-subtle p-6 shadow-xl space-y-4">
             {error && (
-              <div className="p-3 rounded-[10px] bg-status-danger/10 border border-status-danger/30 text-status-danger text-xs font-medium flex items-start space-x-2">
+              <div className="p-3 rounded-md bg-status-danger/10 border border-status-danger/30 text-status-danger text-xs font-medium flex items-start space-x-2">
                 <AlertCircle className="w-4 h-4 flex-shrink-0 mt-0.5" />
                 <span className="text-[11px] leading-tight font-semibold">{error}</span>
               </div>
@@ -166,7 +166,7 @@ export const AuthLockPage: React.FC = () => {
                   type="button"
                   onClick={handleGoogle}
                   disabled={loading}
-                  className="w-full flex items-center justify-center space-x-2 py-2.5 px-3 rounded-[10px] border border-border-default bg-surface hover:bg-subtle text-ink font-medium text-xs transition-all duration-fast shadow-sm disabled:opacity-50 min-h-[44px]"
+                  className="w-full flex items-center justify-center space-x-2 py-2.5 px-3 rounded-md border border-border-default bg-surface hover:bg-subtle text-ink font-medium text-xs transition-all duration-fast shadow-sm disabled:opacity-50 min-h-[44px]"
                 >
                   <svg className="w-4 h-4" viewBox="0 0 24 24">
                     <path
@@ -212,7 +212,7 @@ export const AuthLockPage: React.FC = () => {
                   onChange={(e) => setEmail(e.target.value)}
                   required
                   placeholder="name@example.com"
-                  className="w-full px-3 py-2.5 text-xs rounded-[10px] border border-border-default bg-surface text-ink placeholder:text-ink-muted focus:outline-none focus:ring-2 focus:ring-accent-primary/20 focus:border-accent-primary min-h-[44px]"
+                  className="w-full px-3 py-2.5 text-xs rounded-md border border-border-default bg-surface text-ink placeholder:text-ink-muted focus:outline-none focus:ring-2 focus:ring-accent-primary/20 focus:border-accent-primary min-h-[44px]"
                 />
               </div>
 
@@ -230,7 +230,7 @@ export const AuthLockPage: React.FC = () => {
                     required
                     minLength={6}
                     placeholder="••••••••"
-                    className="w-full px-3 py-2.5 pr-10 text-xs rounded-[10px] border border-border-default bg-surface text-ink placeholder:text-ink-muted focus:outline-none focus:ring-2 focus:ring-accent-primary/20 focus:border-accent-primary min-h-[44px]"
+                    className="w-full px-3 py-2.5 pr-10 text-xs rounded-md border border-border-default bg-surface text-ink placeholder:text-ink-muted focus:outline-none focus:ring-2 focus:ring-accent-primary/20 focus:border-accent-primary min-h-[44px]"
                   />
                   <button
                     type="button"
@@ -246,7 +246,7 @@ export const AuthLockPage: React.FC = () => {
               <button
                 type="submit"
                 disabled={loading}
-                className="ios-btn ios-btn-primary w-full py-2.5 rounded-[10px] text-xs font-semibold shadow-sm min-h-[44px]"
+                className="ios-btn ios-btn-primary w-full py-2.5 rounded-md text-xs font-semibold shadow-sm min-h-[44px]"
               >
                 {isSignUp ? <UserPlus className="w-4 h-4" /> : <LogIn className="w-4 h-4" />}
                 <span>{isSignUp ? 'Create Account' : 'Authenticate & Unlock'}</span>
@@ -256,7 +256,7 @@ export const AuthLockPage: React.FC = () => {
             {/* Offline / Local Admin Helper Button (only when Firebase unconfigured in dev/test) */}
             {!isFirebaseConfigured && !import.meta.env.PROD && (
               <div className="pt-2 border-t border-border-subtle space-y-2">
-                <div className="p-2.5 rounded-[10px] bg-subtle/70 border border-border-subtle text-[11px] text-ink-muted">
+                <div className="p-2.5 rounded-md bg-subtle/70 border border-border-subtle text-[11px] text-ink-muted">
                   <span>Local Dev Mode: Firebase is unconfigured. Workspace owner can authenticate locally as </span>
                   <strong className="text-ink">the designated workspace superadmin</strong>.
                 </div>
@@ -264,7 +264,7 @@ export const AuthLockPage: React.FC = () => {
                   type="button"
                   onClick={handleLocalSuperadminUnlock}
                   disabled={loading}
-                  className="ios-btn ios-btn-secondary w-full py-2 rounded-[10px] text-xs font-semibold min-h-[40px]"
+                  className="ios-btn ios-btn-secondary w-full py-2 rounded-md text-xs font-semibold min-h-[40px]"
                 >
                   Unlock as Superadmin (Local)
                 </button>

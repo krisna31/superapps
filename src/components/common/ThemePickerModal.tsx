@@ -193,7 +193,7 @@ export const ThemePickerModal: React.FC<ThemePickerModalProps> = ({ isOpen, onCl
 
                     {/* Active Checkmark */}
                     {isSelected && (
-                      <div className="absolute top-2 right-2 w-5 h-5 rounded-full bg-accent-primary text-white flex items-center justify-center shadow-sm">
+                      <div className="absolute top-2 right-2 w-5 h-5 rounded-full bg-accent-primary text-on-accent flex items-center justify-center shadow-sm">
                         <Check className="w-3 h-3 stroke-[3]" />
                       </div>
                     )}

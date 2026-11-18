@@ -79,7 +79,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
         aria-modal="true"
         aria-labelledby="auth-modal-title"
         onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-sm bg-elevated/95 backdrop-blur-2xl border border-border-subtle rounded-[20px] p-6 shadow-2xl"
+        className="relative w-full max-w-sm bg-elevated/95 backdrop-blur-2xl border border-border-subtle rounded-xl p-6 shadow-2xl"
       >
         <button
           type="button"
@@ -91,7 +91,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
         </button>
 
         <div className="flex items-center space-x-3 mb-5 pb-3 border-b border-border-subtle">
-          <div className="w-9 h-9 rounded-[10px] bg-accent-primary text-white flex items-center justify-center font-bold text-sm shadow-sm">
+          <div className="w-9 h-9 rounded-md bg-accent-primary text-on-accent flex items-center justify-center font-bold text-sm shadow-sm">
             S
           </div>
           <div>
@@ -105,7 +105,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
         </div>
 
         {isGuest && (
-          <div className="mb-4 p-3 bg-subtle/70 rounded-[12px] border border-border-subtle text-xs flex items-start space-x-2.5">
+          <div className="mb-4 p-3 bg-subtle/70 rounded-md border border-border-subtle text-xs flex items-start space-x-2.5">
             <Cloud className="w-4 h-4 flex-shrink-0 mt-0.5 text-accent-primary" />
             <div className="space-y-1">
               <p className="font-semibold text-ink text-[12px]">
@@ -119,7 +119,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
         )}
 
         {!isFirebaseConfigured && (
-          <div className="mb-4 p-3 bg-status-warning/10 rounded-[12px] border border-status-warning/30 text-status-warning text-xs flex flex-col space-y-1">
+          <div className="mb-4 p-3 bg-status-warning/10 rounded-md border border-status-warning/30 text-status-warning text-xs flex flex-col space-y-1">
             <div className="flex items-start space-x-2">
               <AlertCircle className="w-4 h-4 flex-shrink-0 mt-0.5 text-status-warning" />
               <div>
@@ -133,7 +133,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
         )}
 
         {error && (
-          <div className="mb-4 p-3 bg-status-danger/10 rounded-[12px] border border-status-danger/30 text-status-danger text-xs font-medium">
+          <div className="mb-4 p-3 bg-status-danger/10 rounded-md border border-status-danger/30 text-status-danger text-xs font-medium">
             {error}
           </div>
         )}
@@ -144,7 +144,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
               onClick={handleGoogle}
               disabled={loading}
               data-testid="link-with-google-btn"
-              className="w-full flex items-center justify-center space-x-2 py-2.5 px-3 rounded-[10px] border border-border-default bg-surface hover:bg-subtle text-ink font-medium text-xs transition-all duration-fast shadow-sm disabled:opacity-50 min-h-[44px]"
+              className="w-full flex items-center justify-center space-x-2 py-2.5 px-3 rounded-md border border-border-default bg-surface hover:bg-subtle text-ink font-medium text-xs transition-all duration-fast shadow-sm disabled:opacity-50 min-h-[44px]"
             >
               <svg className="w-4 h-4" viewBox="0 0 24 24">
                 <path
@@ -192,7 +192,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
               onChange={(e) => setEmail(e.target.value)}
               required
               placeholder="you@domain.com"
-              className="w-full px-3 py-2.5 text-xs rounded-[10px] border border-border-default bg-surface text-ink placeholder:text-ink-muted focus:outline-none focus:ring-2 focus:ring-accent-primary/20 focus:border-accent-primary min-h-[44px]"
+              className="w-full px-3 py-2.5 text-xs rounded-md border border-border-default bg-surface text-ink placeholder:text-ink-muted focus:outline-none focus:ring-2 focus:ring-accent-primary/20 focus:border-accent-primary min-h-[44px]"
             />
           </div>
 
@@ -209,7 +209,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
               required
               minLength={6}
               placeholder="••••••••"
-              className="w-full px-3 py-2.5 text-xs rounded-[10px] border border-border-default bg-surface text-ink placeholder:text-ink-muted focus:outline-none focus:ring-2 focus:ring-accent-primary/20 focus:border-accent-primary min-h-[44px]"
+              className="w-full px-3 py-2.5 text-xs rounded-md border border-border-default bg-surface text-ink placeholder:text-ink-muted focus:outline-none focus:ring-2 focus:ring-accent-primary/20 focus:border-accent-primary min-h-[44px]"
             />
           </div>
 
@@ -217,7 +217,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
             type="submit"
             disabled={loading}
             data-testid="link-with-email-btn"
-            className="ios-btn ios-btn-primary w-full py-2.5 mt-2 rounded-[10px] text-xs font-semibold shadow-sm min-h-[44px]"
+            className="ios-btn ios-btn-primary w-full py-2.5 mt-2 rounded-md text-xs font-semibold shadow-sm min-h-[44px]"
           >
             {isGuest ? <UserCheck className="w-4 h-4" /> : isSignUp ? <UserPlus className="w-4 h-4" /> : <LogIn className="w-4 h-4" />}
             <span>{isGuest ? 'Link with Email' : isSignUp ? 'Create Account' : 'Sign In'}</span>

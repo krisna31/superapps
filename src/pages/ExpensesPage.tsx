@@ -162,7 +162,7 @@ export const ExpensesPage: React.FC = () => {
             Expenses & Budget
           </h1>
           <p className="text-xs text-ink-secondary mt-0.5">
-            Apple Card inspired cashflow ledger with category analytics, CSV export, and balance tracking.
+            Personal financial cashflow ledger with category analytics, CSV export, and balance tracking.
           </p>
         </div>
 
@@ -170,7 +170,7 @@ export const ExpensesPage: React.FC = () => {
           <button
             onClick={exportCsv}
             disabled={expenses.length === 0}
-            className="ios-btn ios-btn-secondary rounded-[10px] text-xs font-semibold min-h-[40px] px-3.5 disabled:opacity-40"
+            className="ios-btn ios-btn-secondary rounded-md text-xs font-semibold min-h-[40px] px-3.5 disabled:opacity-40"
             title="Download CSV ledger"
           >
             <Download className="w-3.5 h-3.5" />
@@ -179,7 +179,7 @@ export const ExpensesPage: React.FC = () => {
 
           <button
             onClick={() => setIsModalOpen(true)}
-            className="ios-btn ios-btn-primary rounded-[10px] text-xs font-semibold min-h-[40px] px-4"
+            className="ios-btn ios-btn-primary rounded-md text-xs font-semibold min-h-[40px] px-4"
           >
             <Plus className="w-4 h-4" />
             <span>New Transaction</span>
@@ -304,7 +304,7 @@ export const ExpensesPage: React.FC = () => {
               >
                 <div className="flex items-center space-x-3.5 min-w-0">
                   <div
-                    className={`w-9 h-9 rounded-[10px] flex items-center justify-center flex-shrink-0 ${
+                    className={`w-9 h-9 rounded-md flex items-center justify-center flex-shrink-0 ${
                       exp.type === 'income'
                         ? 'bg-status-success/10 text-status-success'
                         : 'bg-status-danger/10 text-status-danger'
@@ -321,7 +321,7 @@ export const ExpensesPage: React.FC = () => {
                       {exp.description}
                     </h4>
                     <div className="flex items-center space-x-2 text-[11px] text-ink-muted mt-0.5">
-                      <span className="px-2 py-0.2 rounded-full bg-subtle text-ink-secondary text-[10px] font-medium">
+                      <span className="px-2 py-0.5 rounded-full bg-subtle text-ink-secondary text-[10px] font-medium">
                         {exp.category}
                       </span>
                       <span>•</span>
@@ -367,7 +367,7 @@ export const ExpensesPage: React.FC = () => {
             role="dialog"
             aria-modal="true"
             aria-labelledby="record-transaction-modal-title"
-            className="w-full max-w-sm bg-elevated/95 backdrop-blur-2xl border border-border-subtle rounded-[20px] p-6 shadow-2xl"
+            className="w-full max-w-sm bg-elevated/95 backdrop-blur-2xl border border-border-subtle rounded-xl p-6 shadow-2xl"
           >
             <div className="flex items-center justify-between mb-4 pb-2.5 border-b border-border-subtle">
               <div>
@@ -421,7 +421,7 @@ export const ExpensesPage: React.FC = () => {
                   value={amount}
                   onChange={(e) => setAmount(e.target.value)}
                   placeholder="e.g. 50000"
-                  className="w-full px-3 py-2 text-xs rounded-[10px] border border-border-default bg-surface text-ink placeholder:text-ink-muted focus:outline-none focus:ring-2 focus:ring-accent-primary/20 focus:border-accent-primary tabular-nums min-h-[44px]"
+                  className="w-full px-3 py-2 text-xs rounded-md border border-border-default bg-surface text-ink placeholder:text-ink-muted focus:outline-none focus:ring-2 focus:ring-accent-primary/20 focus:border-accent-primary tabular-nums min-h-[44px]"
                 />
               </div>
 
@@ -434,7 +434,7 @@ export const ExpensesPage: React.FC = () => {
                     id="exp-category-select"
                     value={category}
                     onChange={(e) => setCategory(e.target.value)}
-                    className="w-full px-3 py-2 text-xs rounded-[10px] border border-border-default bg-surface text-ink font-medium focus:outline-none focus:ring-2 focus:ring-accent-primary/20 min-h-[44px]"
+                    className="w-full px-3 py-2 text-xs rounded-md border border-border-default bg-surface text-ink font-medium focus:outline-none focus:ring-2 focus:ring-accent-primary/20 min-h-[44px]"
                   >
                     {categories.map((c) => (
                       <option key={c} value={c}>{c}</option>
@@ -452,7 +452,7 @@ export const ExpensesPage: React.FC = () => {
                     required
                     value={date}
                     onChange={(e) => setDate(e.target.value)}
-                    className="w-full px-3 py-2 text-xs rounded-[10px] border border-border-default bg-surface text-ink focus:outline-none focus:ring-2 focus:ring-accent-primary/20 min-h-[44px]"
+                    className="w-full px-3 py-2 text-xs rounded-md border border-border-default bg-surface text-ink focus:outline-none focus:ring-2 focus:ring-accent-primary/20 min-h-[44px]"
                   />
                 </div>
               </div>
@@ -467,7 +467,7 @@ export const ExpensesPage: React.FC = () => {
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
                   placeholder="e.g. Server hosting, Lunch meeting"
-                  className="w-full px-3 py-2 text-xs rounded-[10px] border border-border-default bg-surface text-ink placeholder:text-ink-muted focus:outline-none focus:ring-2 focus:ring-accent-primary/20 focus:border-accent-primary min-h-[44px]"
+                  className="w-full px-3 py-2 text-xs rounded-md border border-border-default bg-surface text-ink placeholder:text-ink-muted focus:outline-none focus:ring-2 focus:ring-accent-primary/20 focus:border-accent-primary min-h-[44px]"
                 />
               </div>
 
@@ -475,13 +475,13 @@ export const ExpensesPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setIsModalOpen(false)}
-                  className="ios-btn ios-btn-secondary rounded-[10px] text-xs font-semibold py-2 px-4"
+                  className="ios-btn ios-btn-secondary rounded-md text-xs font-semibold py-2 px-4"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="ios-btn ios-btn-primary rounded-[10px] text-xs font-semibold py-2 px-4 shadow-sm"
+                  className="ios-btn ios-btn-primary rounded-md text-xs font-semibold py-2 px-4 shadow-sm"
                 >
                   Record
                 </button>

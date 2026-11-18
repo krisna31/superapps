@@ -159,13 +159,13 @@ export const HabitsPage: React.FC = () => {
             Daily Habits
           </h1>
           <p className="text-xs text-ink-secondary mt-0.5">
-            Apple Health inspired streak tracking with 7-day checklists and 30-day consistency heatmap.
+            Daily routine and streak tracker with 7-day checklists and 30-day consistency heatmap.
           </p>
         </div>
 
         <button
           onClick={() => setIsModalOpen(true)}
-          className="ios-btn ios-btn-primary rounded-[10px] self-start sm:self-auto text-xs font-semibold min-h-[40px] px-4"
+          className="ios-btn ios-btn-primary rounded-md self-start sm:self-auto text-xs font-semibold min-h-[40px] px-4"
         >
           <Plus className="w-4 h-4" />
           <span>New Habit</span>
@@ -222,7 +222,7 @@ export const HabitsPage: React.FC = () => {
                   <div className="w-full md:col-span-5 flex items-center space-x-3">
                     <button
                       onClick={() => handleToggleHabitDay(habit, todayStr)}
-                      className={`w-6 h-6 rounded-[8px] border flex items-center justify-center transition-all ${
+                      className={`w-6 h-6 rounded-sm border flex items-center justify-center transition-all ${
                         isDoneToday
                           ? 'bg-status-success text-white border-status-success shadow-sm'
                           : 'bg-surface border-border-default hover:border-accent-primary'
@@ -271,7 +271,7 @@ export const HabitsPage: React.FC = () => {
                           onClick={() => handleToggleHabitDay(habit, d)}
                           className={`w-7 h-7 rounded-full flex items-center justify-center text-[10px] font-semibold transition-all ${
                             completed
-                              ? 'bg-accent-primary text-white shadow-sm'
+                              ? 'bg-accent-primary text-on-accent shadow-sm'
                               : 'bg-subtle text-ink-muted hover:bg-border-subtle hover:text-ink'
                           } ${isToday ? 'ring-2 ring-accent-primary ring-offset-2 dark:ring-offset-black' : ''}`}
                           title={`${d}: ${completed ? 'Completed' : 'Missed'}`}
@@ -317,7 +317,7 @@ export const HabitsPage: React.FC = () => {
             <span className="w-3.5 h-3.5 rounded bg-subtle border border-border-subtle" />
             <span className="w-3.5 h-3.5 rounded bg-accent-primary/30 border border-accent-primary/40" />
             <span className="w-3.5 h-3.5 rounded bg-accent-primary/70 border border-accent-primary/80" />
-            <span className="w-3.5 h-3.5 rounded bg-accent-primary text-white" />
+            <span className="w-3.5 h-3.5 rounded bg-accent-primary text-on-accent" />
             <span>More</span>
           </div>
         </div>
@@ -330,9 +330,9 @@ export const HabitsPage: React.FC = () => {
 
             let colorClass = 'bg-subtle text-ink-muted border-border-subtle';
             if (ratio === 1 && habits.length > 0) {
-              colorClass = 'bg-accent-primary text-white font-semibold shadow-sm';
+              colorClass = 'bg-accent-primary text-on-accent font-semibold shadow-sm';
             } else if (ratio >= 0.5) {
-              colorClass = 'bg-accent-primary/70 text-white font-medium';
+              colorClass = 'bg-accent-primary/70 text-on-accent font-medium';
             } else if (ratio > 0) {
               colorClass = 'bg-accent-primary/25 text-ink';
             }
@@ -341,7 +341,7 @@ export const HabitsPage: React.FC = () => {
               <div
                 key={d}
                 title={`${d}: ${count}/${habits.length} habits completed (${Math.round(ratio * 100)}%)`}
-                className={`w-7 h-7 sm:w-8 sm:h-8 rounded-[8px] border flex flex-col items-center justify-center text-[10px] font-mono tabular-nums transition-colors cursor-default ${colorClass} ${
+                className={`w-7 h-7 sm:w-8 sm:h-8 rounded-sm border flex flex-col items-center justify-center text-[10px] font-mono tabular-nums transition-colors cursor-default ${colorClass} ${
                   isToday ? 'ring-2 ring-accent-primary ring-offset-2 dark:ring-offset-black' : ''
                 }`}
               >
@@ -364,7 +364,7 @@ export const HabitsPage: React.FC = () => {
             role="dialog"
             aria-modal="true"
             aria-labelledby="create-habit-modal-title"
-            className="w-full max-w-sm bg-elevated/95 backdrop-blur-2xl border border-border-subtle rounded-[20px] p-6 shadow-2xl"
+            className="w-full max-w-sm bg-elevated/95 backdrop-blur-2xl border border-border-subtle rounded-xl p-6 shadow-2xl"
           >
             <div className="flex items-center justify-between mb-4 pb-2.5 border-b border-border-subtle">
               <div>
@@ -394,7 +394,7 @@ export const HabitsPage: React.FC = () => {
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
                   placeholder="e.g. Read 20 pages or 30 min workout"
-                  className="w-full px-3 py-2 text-xs rounded-[10px] border border-border-default bg-surface text-ink placeholder:text-ink-muted focus:outline-none focus:ring-2 focus:ring-accent-primary/20 focus:border-accent-primary min-h-[44px]"
+                  className="w-full px-3 py-2 text-xs rounded-md border border-border-default bg-surface text-ink placeholder:text-ink-muted focus:outline-none focus:ring-2 focus:ring-accent-primary/20 focus:border-accent-primary min-h-[44px]"
                 />
               </div>
 
@@ -408,7 +408,7 @@ export const HabitsPage: React.FC = () => {
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
                   placeholder="Why this habit is important to you..."
-                  className="w-full px-3 py-2 text-xs rounded-[10px] border border-border-default bg-surface text-ink placeholder:text-ink-muted focus:outline-none focus:ring-2 focus:ring-accent-primary/20 focus:border-accent-primary min-h-[44px]"
+                  className="w-full px-3 py-2 text-xs rounded-md border border-border-default bg-surface text-ink placeholder:text-ink-muted focus:outline-none focus:ring-2 focus:ring-accent-primary/20 focus:border-accent-primary min-h-[44px]"
                 />
               </div>
 
@@ -416,13 +416,13 @@ export const HabitsPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setIsModalOpen(false)}
-                  className="ios-btn ios-btn-secondary rounded-[10px] text-xs font-semibold py-2 px-4"
+                  className="ios-btn ios-btn-secondary rounded-md text-xs font-semibold py-2 px-4"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="ios-btn ios-btn-primary rounded-[10px] text-xs font-semibold py-2 px-4 shadow-sm"
+                  className="ios-btn ios-btn-primary rounded-md text-xs font-semibold py-2 px-4 shadow-sm"
                 >
                   Add Habit
                 </button>

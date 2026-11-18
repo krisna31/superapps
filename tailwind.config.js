@@ -1,4 +1,9 @@
 /** @type {import('tailwindcss').Config} */
+const withAlpha = (cssVar) => ({ opacityValue }) =>
+  opacityValue !== undefined
+    ? `color-mix(in srgb, var(${cssVar}) calc(${opacityValue} * 100%), transparent)`
+    : `var(${cssVar})`;
+
 export default {
   darkMode: 'class',
   content: [
@@ -8,53 +13,55 @@ export default {
   theme: {
     extend: {
       colors: {
-        canvas: 'var(--bg-canvas)',
-        subtle: 'var(--bg-subtle)',
-        surface: 'var(--bg-surface)',
-        elevated: 'var(--bg-elevated)',
+        canvas: withAlpha('--bg-canvas'),
+        subtle: withAlpha('--bg-subtle'),
+        surface: withAlpha('--bg-surface'),
+        elevated: withAlpha('--bg-elevated'),
+        'on-accent': withAlpha('--text-on-accent'),
         ink: {
-          DEFAULT: 'var(--text-primary)',
-          secondary: 'var(--text-secondary)',
-          muted: 'var(--text-muted)',
+          DEFAULT: withAlpha('--text-primary'),
+          secondary: withAlpha('--text-secondary'),
+          muted: withAlpha('--text-muted'),
         },
         border: {
-          subtle: 'var(--border-subtle)',
-          DEFAULT: 'var(--border-default)',
-          strong: 'var(--border-strong)',
+          subtle: withAlpha('--border-subtle'),
+          DEFAULT: withAlpha('--border-default'),
+          strong: withAlpha('--border-strong'),
         },
         accent: {
-          DEFAULT: 'var(--accent-primary)',
-          primary: 'var(--accent-primary)',
-          hover: 'var(--accent-hover)',
-          tint: 'var(--accent-tint)',
-          secondary: 'var(--accent-secondary)',
+          DEFAULT: withAlpha('--accent-primary'),
+          primary: withAlpha('--accent-primary'),
+          hover: withAlpha('--accent-hover'),
+          tint: withAlpha('--accent-tint'),
+          secondary: withAlpha('--accent-secondary'),
+          fg: withAlpha('--text-on-accent'),
         },
         signal: {
-          DEFAULT: 'var(--accent-primary)',
-          hover: 'var(--accent-hover)',
-          tint: 'var(--accent-tint)',
-          secondary: 'var(--accent-secondary)',
+          DEFAULT: withAlpha('--accent-primary'),
+          hover: withAlpha('--accent-hover'),
+          tint: withAlpha('--accent-tint'),
+          secondary: withAlpha('--accent-secondary'),
         },
         status: {
-          success: 'var(--status-success)',
-          warning: 'var(--status-warning)',
-          danger: 'var(--status-danger)',
-          info: 'var(--status-info)',
+          success: withAlpha('--status-success'),
+          warning: withAlpha('--status-warning'),
+          danger: withAlpha('--status-danger'),
+          info: withAlpha('--status-info'),
         },
         brand: {
           50: '#F2F2F7',
           100: '#E5E5EA',
           200: '#C6C6C8',
-          500: 'var(--accent-primary)',
-          600: 'var(--accent-hover)',
+          500: withAlpha('--accent-primary'),
+          600: withAlpha('--accent-hover'),
           700: '#0040A8',
         },
         dark: {
-          bg: 'var(--bg-canvas)',
-          card: 'var(--bg-surface)',
-          cardHover: 'var(--bg-subtle)',
-          border: 'var(--border-default)',
-          muted: 'var(--text-muted)',
+          bg: withAlpha('--bg-canvas'),
+          card: withAlpha('--bg-surface'),
+          cardHover: withAlpha('--bg-subtle'),
+          border: withAlpha('--border-default'),
+          muted: withAlpha('--text-muted'),
         }
       },
       borderRadius: {
@@ -69,6 +76,9 @@ export default {
         full: 'var(--radius-pill, 9999px)',
         pill: 'var(--radius-pill, 9999px)',
       },
+      borderWidth: {
+        3: '3px',
+      },
       boxShadow: {
         none: 'none',
         sm: '0 1px 2px rgba(0, 0, 0, 0.04)',
@@ -77,11 +87,22 @@ export default {
         lg: '0 12px 28px rgba(0, 0, 0, 0.12)',
         xl: '0 20px 40px rgba(0, 0, 0, 0.16)',
         '2xl': '0 25px 50px -12px rgba(0, 0, 0, 0.25)',
+        'ios-sm': '0 1px 2px rgba(0, 0, 0, 0.04)',
+        'ios-md': '0 4px 12px rgba(0, 0, 0, 0.08)',
       },
       fontFamily: {
         sans: ['var(--font-sans)', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
         display: ['var(--font-display)', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
         mono: ['var(--font-mono)', 'ui-monospace', 'Menlo', 'Monaco', 'monospace'],
+      },
+      keyframes: {
+        fadeIn: {
+          '0%': { opacity: '0' },
+          '100%': { opacity: '1' },
+        },
+      },
+      animation: {
+        'fade-in': 'fadeIn var(--duration-fast, 150ms) var(--ease-main, ease-out)',
       },
       transitionDuration: {
         fast: 'var(--duration-fast, 150ms)',

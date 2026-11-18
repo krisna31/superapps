@@ -86,7 +86,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpenMobile, onCloseMobile })
           <div className="h-14 flex items-center justify-between px-3.5 border-b border-border-subtle bg-canvas/60">
             {!collapsed && (
               <div className="flex items-center space-x-2.5">
-                <div className="w-8 h-8 rounded-[10px] bg-accent-primary text-white flex items-center justify-center font-bold text-sm shadow-sm">
+                <div className="w-8 h-8 rounded-md bg-accent-primary text-on-accent flex items-center justify-center font-bold text-sm shadow-sm">
                   S
                 </div>
                 <div className="leading-tight">
@@ -99,7 +99,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpenMobile, onCloseMobile })
               </div>
             )}
             {collapsed && (
-              <div className="mx-auto w-8 h-8 rounded-[10px] bg-accent-primary text-white flex items-center justify-center font-bold text-sm shadow-sm">
+              <div className="mx-auto w-8 h-8 rounded-md bg-accent-primary text-on-accent flex items-center justify-center font-bold text-sm shadow-sm">
                 S
               </div>
             )}
@@ -131,9 +131,9 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpenMobile, onCloseMobile })
                   end={item.path === '/'}
                   onClick={onCloseMobile}
                   className={({ isActive }) =>
-                    `flex items-center px-3 py-2 text-[13px] rounded-[10px] transition-all duration-fast font-medium min-h-[40px] ${
+                    `flex items-center px-3 py-2 text-[13px] rounded-md transition-all duration-fast font-medium min-h-[40px] ${
                       isActive
-                        ? 'bg-accent-primary text-white shadow-sm font-semibold'
+                        ? 'bg-accent-primary text-on-accent shadow-sm font-semibold'
                         : 'text-ink-secondary hover:bg-surface/80 hover:text-ink'
                     } ${collapsed ? 'justify-center' : 'justify-between'}`
                   }
@@ -159,7 +159,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpenMobile, onCloseMobile })
           {installPrompt && !collapsed && (
             <button
               onClick={handleInstallClick}
-              className="ios-btn ios-btn-primary w-full py-2 text-xs font-semibold rounded-[10px] min-h-[38px]"
+              className="ios-btn ios-btn-primary w-full py-2 text-xs font-semibold rounded-md min-h-[38px]"
             >
               <Download className="w-3.5 h-3.5" />
               <span>Install PWA</span>

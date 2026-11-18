@@ -42,7 +42,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         </button>
 
         <Link to="/" className="flex items-center space-x-2.5 group">
-          <div className="w-8 h-8 rounded-[10px] bg-accent-primary text-white flex items-center justify-center font-bold text-sm shadow-sm transition-transform duration-200 group-active:scale-95">
+          <div className="w-8 h-8 rounded-md bg-accent-primary text-on-accent flex items-center justify-center font-bold text-sm shadow-sm transition-transform duration-200 group-active:scale-95">
             S
           </div>
           <div className="hidden sm:flex items-center space-x-2">
@@ -132,7 +132,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 {user.email || user.displayName || (user.isAnonymous ? 'Guest' : 'User')}
               </span>
               {user.role === 'superadmin' && (
-                <span className="hidden sm:inline-block px-2 py-0.2 text-[10px] font-semibold rounded-full bg-accent-primary/15 text-accent-primary">
+                <span className="hidden sm:inline-block px-2 py-0.5 text-[10px] font-semibold rounded-full bg-accent-primary/15 text-accent-primary">
                   Admin
                 </span>
               )}

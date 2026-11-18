@@ -62,7 +62,7 @@ export const RedirectHandlerPage: React.FC = () => {
   if (loading) {
     return (
       <div className="min-h-screen bg-canvas text-ink flex flex-col items-center justify-center p-4 font-sans">
-        <div className="ios-inset-grouped bg-surface shadow-ios-md border border-border-subtle p-8 rounded-[20px] max-w-sm w-full text-center flex flex-col items-center animate-fade-in">
+        <div className="ios-inset-grouped bg-surface shadow-ios-md border border-border-subtle p-8 rounded-xl max-w-sm w-full text-center flex flex-col items-center animate-fade-in">
           <div className="w-9 h-9 border-3 border-accent-primary/20 border-t-accent-primary rounded-full animate-spin mb-4" />
           <div className="text-[11px] font-semibold text-accent-primary uppercase tracking-wider mb-1">
             Safe Routing
@@ -79,7 +79,7 @@ export const RedirectHandlerPage: React.FC = () => {
   if (securityBlocked) {
     return (
       <div className="min-h-screen bg-canvas text-ink flex flex-col items-center justify-center p-4 font-sans">
-        <div className="ios-inset-grouped bg-surface shadow-ios-md border border-status-danger/30 p-8 rounded-[20px] max-w-md w-full text-center flex flex-col items-center animate-fade-in">
+        <div className="ios-inset-grouped bg-surface shadow-ios-md border border-status-danger/30 p-8 rounded-xl max-w-md w-full text-center flex flex-col items-center animate-fade-in">
           <div className="w-14 h-14 rounded-full bg-status-danger/10 text-status-danger flex items-center justify-center mb-4 border border-status-danger/20">
             <ShieldAlert className="w-7 h-7" />
           </div>
@@ -93,7 +93,7 @@ export const RedirectHandlerPage: React.FC = () => {
 
           <Link
             to="/"
-            className="mt-6 ios-btn ios-btn-primary rounded-[10px] text-xs font-semibold px-4 min-h-[44px] flex items-center space-x-2"
+            className="mt-6 ios-btn ios-btn-primary rounded-md text-xs font-semibold px-4 min-h-[44px] flex items-center space-x-2"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>Return to Superapps Home</span>
@@ -105,7 +105,7 @@ export const RedirectHandlerPage: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-canvas text-ink flex flex-col items-center justify-center p-4 font-sans">
-      <div className="ios-inset-grouped bg-surface shadow-ios-md border border-border-subtle p-8 rounded-[20px] max-w-md w-full text-center flex flex-col items-center animate-fade-in">
+      <div className="ios-inset-grouped bg-surface shadow-ios-md border border-border-subtle p-8 rounded-xl max-w-md w-full text-center flex flex-col items-center animate-fade-in">
         <div className="w-14 h-14 rounded-full bg-subtle text-accent-primary flex items-center justify-center mb-4 border border-border-subtle">
           <AlertCircle className="w-7 h-7" />
         </div>
@@ -119,7 +119,7 @@ export const RedirectHandlerPage: React.FC = () => {
 
         <Link
           to="/"
-          className="mt-6 ios-btn ios-btn-primary rounded-[10px] text-xs font-semibold px-4 min-h-[44px] flex items-center space-x-2"
+          className="mt-6 ios-btn ios-btn-primary rounded-md text-xs font-semibold px-4 min-h-[44px] flex items-center space-x-2"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>Return to Superapps Home</span>

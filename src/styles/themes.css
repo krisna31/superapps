@@ -705,7 +705,9 @@ html[data-theme-archetype="werkbund-brutalist"] .shadow-sm,
 html[data-theme-archetype="werkbund-brutalist"] .shadow-md,
 html[data-theme-archetype="werkbund-brutalist"] .shadow-lg,
 html[data-theme-archetype="werkbund-brutalist"] .shadow-xl,
-html[data-theme-archetype="werkbund-brutalist"] .shadow-2xl {
+html[data-theme-archetype="werkbund-brutalist"] .shadow-2xl,
+html[data-theme-archetype="werkbund-brutalist"] .shadow-ios-sm,
+html[data-theme-archetype="werkbund-brutalist"] .shadow-ios-md {
   box-shadow: none !important;
 }
 
@@ -714,7 +716,9 @@ html[data-theme-archetype="pure-monolith"] .shadow-sm,
 html[data-theme-archetype="pure-monolith"] .shadow-md,
 html[data-theme-archetype="pure-monolith"] .shadow-lg,
 html[data-theme-archetype="pure-monolith"] .shadow-xl,
-html[data-theme-archetype="pure-monolith"] .shadow-2xl {
+html[data-theme-archetype="pure-monolith"] .shadow-2xl,
+html[data-theme-archetype="pure-monolith"] .shadow-ios-sm,
+html[data-theme-archetype="pure-monolith"] .shadow-ios-md {
   box-shadow: none !important;
 }
 

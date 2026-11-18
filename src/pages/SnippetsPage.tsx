@@ -137,7 +137,7 @@ export const SnippetsPage: React.FC = () => {
 
         <button
           onClick={() => setIsModalOpen(true)}
-          className="ios-btn ios-btn-primary rounded-[10px] self-start sm:self-auto text-xs font-semibold min-h-[40px] px-4"
+          className="ios-btn ios-btn-primary rounded-md self-start sm:self-auto text-xs font-semibold min-h-[40px] px-4"
         >
           <Plus className="w-4 h-4" />
           <span>New Snippet</span>
@@ -153,7 +153,7 @@ export const SnippetsPage: React.FC = () => {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search snippets, tags, code..."
-            className="w-full pl-9 pr-3 py-2 text-xs bg-surface border border-border-subtle rounded-[10px] text-ink placeholder:text-ink-muted focus:outline-none focus:ring-2 focus:ring-accent-primary/20 focus:border-accent-primary transition-all min-h-[40px]"
+            className="w-full pl-9 pr-3 py-2 text-xs bg-surface border border-border-subtle rounded-md text-ink placeholder:text-ink-muted focus:outline-none focus:ring-2 focus:ring-accent-primary/20 focus:border-accent-primary transition-all min-h-[40px]"
           />
         </div>
 
@@ -162,7 +162,7 @@ export const SnippetsPage: React.FC = () => {
             aria-label="Filter by language"
             value={selectedLanguage}
             onChange={(e) => setSelectedLanguage(e.target.value)}
-            className="w-full px-3 py-2 text-xs bg-surface border border-border-subtle rounded-[10px] text-ink font-medium focus:outline-none focus:ring-2 focus:ring-accent-primary/20 focus:border-accent-primary transition-all min-h-[40px] capitalize cursor-pointer"
+            className="w-full px-3 py-2 text-xs bg-surface border border-border-subtle rounded-md text-ink font-medium focus:outline-none focus:ring-2 focus:ring-accent-primary/20 focus:border-accent-primary transition-all min-h-[40px] capitalize cursor-pointer"
           >
             <option value="all">All Languages ({snippets.length})</option>
             {languages.map((l) => (
@@ -207,7 +207,7 @@ export const SnippetsPage: React.FC = () => {
                 <div className="flex items-center space-x-1.5 flex-shrink-0">
                   <button
                     onClick={() => handleCopyCode(s.id, s.code)}
-                    className="p-1.5 rounded-[8px] bg-surface border border-border-subtle text-ink-secondary hover:text-ink hover:bg-subtle transition-all"
+                    className="p-1.5 rounded-sm bg-surface border border-border-subtle text-ink-secondary hover:text-ink hover:bg-subtle transition-all"
                     title="Copy code"
                   >
                     {copiedId === s.id ? (
@@ -219,7 +219,7 @@ export const SnippetsPage: React.FC = () => {
 
                   <button
                     onClick={() => handleDeleteSnippet(s.id)}
-                    className="p-1.5 rounded-[8px] bg-surface border border-border-subtle text-ink-secondary hover:text-status-danger hover:bg-status-danger/10 transition-all"
+                    className="p-1.5 rounded-sm bg-surface border border-border-subtle text-ink-secondary hover:text-status-danger hover:bg-status-danger/10 transition-all"
                     title="Delete snippet"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
@@ -266,7 +266,7 @@ export const SnippetsPage: React.FC = () => {
             aria-modal="true"
             aria-labelledby="new-snippet-modal-title"
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-lg bg-elevated rounded-[20px] border border-border-subtle shadow-ios-xl overflow-hidden animate-slide-up"
+            className="w-full max-w-lg bg-elevated rounded-xl border border-border-subtle shadow-xl overflow-hidden"
           >
             {/* Sheet grabber */}
             <div className="w-9 h-1 bg-border-strong/60 rounded-full mx-auto my-2" />
@@ -301,7 +301,7 @@ export const SnippetsPage: React.FC = () => {
                     value={title}
                     onChange={(e) => setTitle(e.target.value)}
                     placeholder="e.g. Supabase Auth RLS Policy"
-                    className="w-full px-3 py-2 text-xs bg-canvas border border-border-subtle rounded-[10px] text-ink placeholder:text-ink-muted focus:outline-none focus:ring-2 focus:ring-accent-primary/20 focus:border-accent-primary transition-all min-h-[38px]"
+                    className="w-full px-3 py-2 text-xs bg-canvas border border-border-subtle rounded-md text-ink placeholder:text-ink-muted focus:outline-none focus:ring-2 focus:ring-accent-primary/20 focus:border-accent-primary transition-all min-h-[38px]"
                   />
                 </div>
 
@@ -313,7 +313,7 @@ export const SnippetsPage: React.FC = () => {
                     id="snippet-lang-select"
                     value={language}
                     onChange={(e) => setLanguage(e.target.value)}
-                    className="w-full px-2.5 py-2 text-xs bg-canvas border border-border-subtle rounded-[10px] text-ink font-medium focus:outline-none focus:ring-2 focus:ring-accent-primary/20 focus:border-accent-primary transition-all min-h-[38px] capitalize cursor-pointer"
+                    className="w-full px-2.5 py-2 text-xs bg-canvas border border-border-subtle rounded-md text-ink font-medium focus:outline-none focus:ring-2 focus:ring-accent-primary/20 focus:border-accent-primary transition-all min-h-[38px] capitalize cursor-pointer"
                   >
                     {languages.map((l) => (
                       <option key={l} value={l}>{l.charAt(0).toUpperCase() + l.slice(1)}</option>
@@ -333,7 +333,7 @@ export const SnippetsPage: React.FC = () => {
                   value={code}
                   onChange={(e) => setCode(e.target.value)}
                   placeholder="// Paste or write syntax snippet here..."
-                  className="w-full px-3 py-2.5 text-xs font-mono bg-canvas border border-border-subtle rounded-[10px] text-ink placeholder:text-ink-muted focus:outline-none focus:ring-2 focus:ring-accent-primary/20 focus:border-accent-primary transition-all leading-relaxed"
+                  className="w-full px-3 py-2.5 text-xs font-mono bg-canvas border border-border-subtle rounded-md text-ink placeholder:text-ink-muted focus:outline-none focus:ring-2 focus:ring-accent-primary/20 focus:border-accent-primary transition-all leading-relaxed"
                 />
               </div>
 
@@ -347,7 +347,7 @@ export const SnippetsPage: React.FC = () => {
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
                   placeholder="Optional usage notes or context..."
-                  className="w-full px-3 py-2 text-xs bg-canvas border border-border-subtle rounded-[10px] text-ink placeholder:text-ink-muted focus:outline-none focus:ring-2 focus:ring-accent-primary/20 focus:border-accent-primary transition-all min-h-[38px]"
+                  className="w-full px-3 py-2 text-xs bg-canvas border border-border-subtle rounded-md text-ink placeholder:text-ink-muted focus:outline-none focus:ring-2 focus:ring-accent-primary/20 focus:border-accent-primary transition-all min-h-[38px]"
                 />
               </div>
 
@@ -361,7 +361,7 @@ export const SnippetsPage: React.FC = () => {
                   value={tags}
                   onChange={(e) => setTags(e.target.value)}
                   placeholder="e.g. auth, security, postgres, helper"
-                  className="w-full px-3 py-2 text-xs bg-canvas border border-border-subtle rounded-[10px] text-ink placeholder:text-ink-muted focus:outline-none focus:ring-2 focus:ring-accent-primary/20 focus:border-accent-primary transition-all min-h-[38px]"
+                  className="w-full px-3 py-2 text-xs bg-canvas border border-border-subtle rounded-md text-ink placeholder:text-ink-muted focus:outline-none focus:ring-2 focus:ring-accent-primary/20 focus:border-accent-primary transition-all min-h-[38px]"
                 />
               </div>
 
@@ -369,13 +369,13 @@ export const SnippetsPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setIsModalOpen(false)}
-                  className="ios-btn ios-btn-secondary rounded-[10px] text-xs font-medium px-4 min-h-[38px]"
+                  className="ios-btn ios-btn-secondary rounded-md text-xs font-medium px-4 min-h-[38px]"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="ios-btn ios-btn-primary rounded-[10px] text-xs font-semibold px-4 min-h-[38px]"
+                  className="ios-btn ios-btn-primary rounded-md text-xs font-semibold px-4 min-h-[38px]"
                 >
                   Save Snippet
                 </button>
