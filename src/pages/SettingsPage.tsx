@@ -127,7 +127,7 @@ export const SettingsPage: React.FC = () => {
   };
 
   const handleResetWorkspace = async () => {
-    if (confirm('Are you sure you want to reset all workspace data? This will clear all tasks, notes, habits, expenses, snippets, shortlinks, dropzone files, and media history for this private vault.')) {
+    if (confirm('Are you sure you want to reset all workspace data? This will clear all tasks, notes, habits, expenses, snippets, shortlinks, dropzone files, media history, and saved avg positions for this private vault.')) {
       await dataService.resetWorkspaceData(userId);
       setSaveSuccessMessage('Workspace data successfully reset to clean state.');
       setTimeout(() => setSaveSuccessMessage(null), 3000);

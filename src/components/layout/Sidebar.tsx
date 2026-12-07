@@ -14,6 +14,7 @@ import {
   ChevronRight,
   Download,
   Video,
+  Calculator,
   Globe,
   ShieldCheck
 } from 'lucide-react';
@@ -61,6 +62,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpenMobile, onCloseMobile })
     { code: '08', name: 'Dropzone File Sharing', path: '/dropzone', icon: CloudUpload },
     { code: '09', name: 'URL Shortlinks', path: '/shortlinks', icon: Link2 },
     { code: '10', name: 'Media Downloader', path: '/downloader', icon: Video },
+    { code: '11', name: 'Avg Calculator', path: '/avg-calculator', icon: Calculator },
     ...(user?.role === 'superadmin' ? [{ code: '99', name: 'Admin Settings', path: '/settings', icon: ShieldCheck }] : []),
   ];
 

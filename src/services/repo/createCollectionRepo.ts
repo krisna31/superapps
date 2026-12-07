@@ -20,7 +20,8 @@ export type SupportedCollection =
   | 'expenses'
   | 'snippets'
   | 'dropzone'
-  | 'media_history';
+  | 'media_history'
+  | 'avg_positions';
 
 export interface CollectionRepo<T extends { id: string }> {
   list(userId: string): Promise<T[]>;

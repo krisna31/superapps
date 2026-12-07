@@ -26,6 +26,8 @@ import {
   DropzoneItem,
   UploadProgressCallback,
   MediaDownloadItem,
+  AvgPositionItem,
+  AvgBuyEntry,
   SystemSettings,
   WorkspaceBackup 
 } from '@/types';
@@ -99,6 +101,90 @@ const expenseRepo = createCollectionRepo<ExpenseItem>({ name: 'expenses' });
 const snippetRepo = createCollectionRepo<SnippetItem>({ name: 'snippets' });
 const dropzoneRepo = createCollectionRepo<DropzoneItem>({ name: 'dropzone' });
 const mediaHistoryRepo = createCollectionRepo<MediaDownloadItem>({ name: 'media_history' });
+const avgPositionRepo = createCollectionRepo<AvgPositionItem>({ name: 'avg_positions' });
+
+const sanitizeAvgPosition = (userId: string, raw: Partial<AvgPositionItem>): AvgPositionItem => {
+  if (!raw || typeof raw !== 'object') {
+    throw new Error('Invalid position payload.');
+  }
+  const market = raw.market === 'usd' ? 'usd' : 'ihsg';
+  const cleanTicker =
+    typeof raw.ticker === 'string'
+      ? raw.ticker.replace(/[\r\n\t\0]/g, '').trim().toUpperCase().slice(0, 16)
+      : '';
+  if (!cleanTicker) {
+    throw new Error('Ticker symbol is required.');
+  }
+
+  const buyFeePct =
+    typeof raw.buyFeePct === 'number' && Number.isFinite(raw.buyFeePct)
+      ? Math.min(25, Math.max(0, raw.buyFeePct))
+      : 0;
+  const sellFeePct =
+    typeof raw.sellFeePct === 'number' && Number.isFinite(raw.sellFeePct)
+      ? Math.min(25, Math.max(0, raw.sellFeePct))
+      : 0;
+
+  const entries: AvgBuyEntry[] = Array.isArray(raw.entries)
+    ? raw.entries.slice(0, 200).reduce<AvgBuyEntry[]>((acc, entry) => {
+        if (!entry || typeof entry !== 'object') return acc;
+        const price = typeof entry.price === 'number' && Number.isFinite(entry.price) && entry.price >= 0 ? entry.price : 0;
+        const quantity =
+          typeof entry.quantity === 'number' && Number.isFinite(entry.quantity) && entry.quantity >= 0
+            ? entry.quantity
+            : 0;
+        const cleanEntry: AvgBuyEntry = {
+          id: sanitizeDocId(entry.id, 'entry'),
+          inputMode: entry.inputMode === 'budget' ? 'budget' : 'quantity',
+          price,
+          quantity,
+        };
+        if (typeof entry.budget === 'number' && Number.isFinite(entry.budget) && entry.budget >= 0) {
+          cleanEntry.budget = entry.budget;
+        }
+        if (typeof entry.label === 'string' && entry.label.trim()) {
+          cleanEntry.label = entry.label.replace(/[\r\n\t\0]/g, '').trim().slice(0, 60);
+        }
+        if (typeof entry.date === 'string' && entry.date.trim()) {
+          cleanEntry.date = entry.date.trim().slice(0, 20);
+        }
+        acc.push(cleanEntry);
+        return acc;
+      }, [])
+    : [];
+
+  const now = Date.now();
+  const sanitized: AvgPositionItem = {
+    id: sanitizeDocId(raw.id, 'avg'),
+    userId,
+    market,
+    ticker: cleanTicker,
+    entries,
+    includeFees: Boolean(raw.includeFees),
+    buyFeePct,
+    sellFeePct,
+    createdAt: typeof raw.createdAt === 'number' && Number.isFinite(raw.createdAt) ? raw.createdAt : now,
+    updatedAt: typeof raw.updatedAt === 'number' && Number.isFinite(raw.updatedAt) ? raw.updatedAt : now,
+  };
+
+  if (market === 'usd') {
+    sanitized.assetClass = raw.assetClass === 'us_stock' ? 'us_stock' : 'crypto';
+  }
+  if (typeof raw.name === 'string' && raw.name.trim()) {
+    sanitized.name = raw.name.replace(/[\r\n\t\0]/g, '').trim().slice(0, 80);
+  }
+  if (typeof raw.currentPrice === 'number' && Number.isFinite(raw.currentPrice) && raw.currentPrice > 0) {
+    sanitized.currentPrice = raw.currentPrice;
+  }
+  if (typeof raw.usdIdrRate === 'number' && Number.isFinite(raw.usdIdrRate) && raw.usdIdrRate > 0) {
+    sanitized.usdIdrRate = raw.usdIdrRate;
+  }
+  if (typeof raw.notes === 'string' && raw.notes.trim()) {
+    sanitized.notes = raw.notes.trim().slice(0, 500);
+  }
+
+  return sanitized;
+};
 
 // Local storage helper for shortlinks
 const getLocalData = <T>(key: string): T[] => {
@@ -605,6 +691,22 @@ export const dataService = {
   subscribeToMediaHistory: (userId: string, callback: (items: MediaDownloadItem[]) => void): Unsubscribe =>
     mediaHistoryRepo.subscribe(userId, callback),
 
+  /* ==================== AVG CALCULATOR POSITIONS SERVICE ==================== */
+  getAvgPositions: (userId: string): Promise<AvgPositionItem[]> =>
+    avgPositionRepo.list(userId),
+
+  async saveAvgPosition(userId: string, position: AvgPositionItem): Promise<AvgPositionItem> {
+    const sanitized = sanitizeAvgPosition(userId, position);
+    await avgPositionRepo.save(userId, sanitized);
+    return sanitized;
+  },
+
+  deleteAvgPosition: (userId: string, id: string): Promise<void> =>
+    avgPositionRepo.remove(userId, id),
+
+  subscribeToAvgPositions: (userId: string, callback: (items: AvgPositionItem[]) => void): Unsubscribe =>
+    avgPositionRepo.subscribe(userId, callback),
+
   /* ==================== SYSTEM SETTINGS SERVICE ==================== */
   async getSystemSettings(): Promise<SystemSettings> {
     if (isFirebaseConfigured && db) {
@@ -772,6 +874,7 @@ export const dataService = {
         const rawLinks = getLocalData<ShortlinkItem>(`superapps_shortlinks_${fromGuestId}`);
         const rawDropzone = getLocalData<DropzoneItem>(`superapps_dropzone_${fromGuestId}`);
         const rawMediaHistory = getLocalData<MediaDownloadItem>(`superapps_media_history_${fromGuestId}`);
+        const rawAvgPositions = getLocalData<AvgPositionItem>(`superapps_avg_positions_${fromGuestId}`);
 
         // Filter out unchanged sample documents
         const filteredTasks = rawTasks.filter((t) => !isUnchangedSample('tasks', t));
@@ -782,6 +885,7 @@ export const dataService = {
         const filteredLinks = rawLinks;
         const filteredDropzone = rawDropzone;
         const filteredMediaHistory = rawMediaHistory;
+        const filteredAvgPositions = rawAvgPositions;
 
         const totalItems =
           filteredTasks.length +
@@ -791,7 +895,8 @@ export const dataService = {
           filteredSnippets.length +
           filteredLinks.length +
           filteredDropzone.length +
-          filteredMediaHistory.length;
+          filteredMediaHistory.length +
+          filteredAvgPositions.length;
 
         if (totalItems === 0) {
           // Clear empty or sample-only guest keys
@@ -873,6 +978,14 @@ export const dataService = {
             await commitBatchIfFull();
           }
 
+          for (const item of filteredAvgPositions) {
+            const docRef = doc(db!, 'users', toUserId, 'avg_positions', item.id);
+            currentBatch.set(docRef, { ...item, userId: toUserId }, { merge: true });
+            opsInBatch++;
+            count++;
+            await commitBatchIfFull();
+          }
+
           if (opsInBatch > 0) {
             await currentBatch.commit();
           }
@@ -922,6 +1035,7 @@ export const dataService = {
           mergeItems('shortlinks', filteredLinks);
           mergeItems('dropzone', filteredDropzone);
           mergeItems('media_history', filteredMediaHistory);
+          mergeItems('avg_positions', filteredAvgPositions);
         }
 
         // Clean up transferred guest items
@@ -945,6 +1059,7 @@ export const dataService = {
       localStorage.removeItem(`superapps_shortlinks_${guestId}`);
       localStorage.removeItem(`superapps_dropzone_${guestId}`);
       localStorage.removeItem(`superapps_media_history_${guestId}`);
+      localStorage.removeItem(`superapps_avg_positions_${guestId}`);
       localStorage.removeItem(`superapps_seeded_${guestId}`);
     } catch {
       // ignore
@@ -957,7 +1072,7 @@ export const dataService = {
 
   /* ==================== WORKSPACE BACKUP & PORTABILITY (MILESTONE 4) ==================== */
   async exportWorkspaceBackup(userId: string): Promise<WorkspaceBackup> {
-    const [tasks, notes, habits, expenses, snippets, shortlinks, dropzone, mediaHistory, systemSettings] = await Promise.all([
+    const [tasks, notes, habits, expenses, snippets, shortlinks, dropzone, mediaHistory, avgPositions, systemSettings] = await Promise.all([
       this.getTasks(userId),
       this.getNotes(userId),
       this.getHabits(userId),
@@ -966,6 +1081,7 @@ export const dataService = {
       this.getShortlinks(userId),
       this.getDropzoneItems(userId),
       mediaHistoryRepo.list(userId),
+      avgPositionRepo.list(userId),
       this.getSystemSettings(),
     ]);
 
@@ -982,6 +1098,7 @@ export const dataService = {
         shortlinks,
         dropzone,
         mediaHistory,
+        avgPositions,
         systemSettings,
       },
     };
@@ -1246,6 +1363,22 @@ export const dataService = {
       }
     }
 
+    // Import avg calculator saved positions with strict schema whitelisting
+    if (Array.isArray(backup.data.avgPositions)) {
+      for (const a of backup.data.avgPositions) {
+        try {
+          if (!a || typeof a !== 'object' || typeof a.id !== 'string' || !a.id.trim() || typeof a.ticker !== 'string' || !a.ticker.trim()) {
+            throw new Error('Missing valid id or ticker');
+          }
+          const sanitized = sanitizeAvgPosition(userId, a);
+          await avgPositionRepo.save(userId, sanitized);
+          count++;
+        } catch (err: any) {
+          errors.push(`Avg position "${a?.ticker || a?.id || 'unknown'}": ${err?.message}`);
+        }
+      }
+    }
+
     return {
       success: errors.length === 0,
       importedCount: count,
@@ -1279,7 +1412,7 @@ export const dataService = {
 
   async resetWorkspaceData(userId: string): Promise<void> {
     if (typeof window !== 'undefined' && window.localStorage) {
-      const collections = ['tasks', 'notes', 'habits', 'expenses', 'snippets', 'shortlinks', 'dropzone', 'media_history'];
+      const collections = ['tasks', 'notes', 'habits', 'expenses', 'snippets', 'shortlinks', 'dropzone', 'media_history', 'avg_positions'];
       for (const col of collections) {
         const key = `superapps_${col}_${userId}`;
         localStorage.setItem(key, JSON.stringify([]));
@@ -1317,7 +1450,7 @@ export const dataService = {
         }
 
         const refsToDelete: ReturnType<typeof doc>[] = [];
-        const cloudCols = ['tasks', 'notes', 'habits', 'expenses', 'snippets', 'dropzone', 'media_history'];
+        const cloudCols = ['tasks', 'notes', 'habits', 'expenses', 'snippets', 'dropzone', 'media_history', 'avg_positions'];
         for (const colName of cloudCols) {
           const colRef = collection(db, 'users', userId, colName);
           const snap = await getDocs(colRef);

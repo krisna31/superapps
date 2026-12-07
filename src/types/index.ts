@@ -186,6 +186,38 @@ export type UploadProgressCallback = (progress: {
   percent: number;
 }) => void;
 
+export type AvgMarketType = 'ihsg' | 'usd';
+export type UsdAssetClass = 'crypto' | 'us_stock';
+export type AvgEntryInputMode = 'quantity' | 'budget';
+
+export interface AvgBuyEntry {
+  id: string;
+  label?: string;
+  inputMode: AvgEntryInputMode;
+  price: number;
+  quantity: number;
+  budget?: number;
+  date?: string;
+}
+
+export interface AvgPositionItem {
+  id: string;
+  userId: string;
+  market: AvgMarketType;
+  assetClass?: UsdAssetClass;
+  ticker: string;
+  name?: string;
+  entries: AvgBuyEntry[];
+  includeFees: boolean;
+  buyFeePct: number;
+  sellFeePct: number;
+  currentPrice?: number;
+  usdIdrRate?: number;
+  notes?: string;
+  createdAt: number;
+  updatedAt: number;
+}
+
 export interface WorkspaceBackup {
   version: string;
   exportedAt: number;
@@ -199,6 +231,7 @@ export interface WorkspaceBackup {
     shortlinks: ShortlinkItem[];
     dropzone: DropzoneItem[];
     mediaHistory?: MediaDownloadItem[];
+    avgPositions?: AvgPositionItem[];
     systemSettings?: SystemSettings;
   };
 }

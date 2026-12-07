@@ -12,6 +12,7 @@ import {
   CloudUpload, 
   Link2, 
   Video, 
+  Calculator,
   Moon, 
   Sun, 
   ShieldCheck, 
@@ -114,6 +115,27 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({ isOpen
       category: 'Navigation',
       icon: Video,
       action: () => navigate('/downloader'),
+    },
+    {
+      id: 'nav-avg-calculator',
+      title: 'Go to Avg Calculator (IHSG & USD)',
+      category: 'Navigation',
+      icon: Calculator,
+      action: () => navigate('/avg-calculator'),
+    },
+    {
+      id: 'nav-avg-ihsg',
+      title: 'Avg Calculator: IHSG Stocks (IDR / Lot)',
+      category: 'Navigation',
+      icon: Calculator,
+      action: () => navigate('/avg-calculator?market=ihsg'),
+    },
+    {
+      id: 'nav-avg-usd',
+      title: 'Avg Calculator: USD Assets (BTC, SPY, QQQ)',
+      category: 'Navigation',
+      icon: Calculator,
+      action: () => navigate('/avg-calculator?market=usd'),
     },
 
     ...(user?.role === 'superadmin' ? [

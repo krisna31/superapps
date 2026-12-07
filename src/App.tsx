@@ -16,6 +16,7 @@ const SwissKnifePage = React.lazy(() => import('./pages/SwissKnifePage').then((m
 const DropZonePage = React.lazy(() => import('./pages/DropZonePage').then((m) => ({ default: m.DropZonePage })));
 const ShortlinksPage = React.lazy(() => import('./pages/ShortlinksPage').then((m) => ({ default: m.ShortlinksPage })));
 const MediaDownloaderPage = React.lazy(() => import('./pages/MediaDownloaderPage').then((m) => ({ default: m.MediaDownloaderPage })));
+const AvgCalculatorPage = React.lazy(() => import('./pages/AvgCalculatorPage').then((m) => ({ default: m.AvgCalculatorPage })));
 const RedirectHandlerPage = React.lazy(() => import('./pages/RedirectHandlerPage').then((m) => ({ default: m.RedirectHandlerPage })));
 const SettingsPage = React.lazy(() => import('./pages/SettingsPage').then((m) => ({ default: m.SettingsPage })));
 
@@ -51,6 +52,7 @@ export const App: React.FC = () => {
                   <Route path="dropzone" element={<DropZonePage />} />
                   <Route path="shortlinks" element={<ShortlinksPage />} />
                   <Route path="downloader" element={<MediaDownloaderPage />} />
+                  <Route path="avg-calculator" element={<AvgCalculatorPage />} />
                   <Route path="settings" element={<SettingsPage />} />
                   {/* Catch-all redirect to Dashboard */}
                   <Route path="*" element={<Navigate to="/" replace />} />

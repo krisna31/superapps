@@ -788,3 +788,128 @@ describe('dataService Media Downloader History Persistence', () => {
     expect(history).toHaveLength(0);
   });
 });
+
+describe('dataService Avg Positions Persistence', () => {
+  beforeEach(() => {
+    localStorage.clear();
+  });
+
+  it('saves, retrieves, subscribes, and deletes avg positions with ticker sanitization', async () => {
+    const userId = 'avg-user-1';
+    const callback = vi.fn();
+    const unsub = dataService.subscribeToAvgPositions(userId, callback);
+
+    const saved = await dataService.saveAvgPosition(userId, {
+      id: 'avg-bbca',
+      userId,
+      market: 'ihsg',
+      ticker: '  bbca ',
+      entries: [
+        { id: 'e1', inputMode: 'quantity', price: 9500, quantity: 10 },
+      ],
+      includeFees: true,
+      buyFeePct: 0.15,
+      sellFeePct: 0.25,
+      createdAt: Date.now(),
+      updatedAt: Date.now(),
+    });
+
+    expect(saved.ticker).toBe('BBCA');
+
+    await vi.waitFor(() => {
+      const latest = callback.mock.calls.at(-1)?.[0];
+      expect(Array.isArray(latest)).toBe(true);
+      expect(latest.some((p: any) => p.id === 'avg-bbca' && p.ticker === 'BBCA')).toBe(true);
+    });
+
+    const list = await dataService.getAvgPositions(userId);
+    expect(list).toHaveLength(1);
+    expect(list[0].ticker).toBe('BBCA');
+
+    await dataService.deleteAvgPosition(userId, 'avg-bbca');
+    const afterDelete = await dataService.getAvgPositions(userId);
+    expect(afterDelete).toHaveLength(0);
+
+    unsub();
+  });
+
+  it('exports and imports avgPositions with strict schema whitelisting', async () => {
+    const srcUser = 'avg-backup-src';
+    const dstUser = 'avg-backup-dst';
+
+    await dataService.saveAvgPosition(srcUser, {
+      id: 'avg-spy',
+      userId: srcUser,
+      market: 'usd',
+      assetClass: 'us_stock',
+      ticker: 'SPY',
+      entries: [
+        { id: 'e1', inputMode: 'quantity', price: 580, quantity: 2.5 },
+      ],
+      includeFees: false,
+      buyFeePct: 0,
+      sellFeePct: 0,
+      currentPrice: 600,
+      usdIdrRate: 16100,
+      createdAt: Date.now(),
+      updatedAt: Date.now(),
+    });
+
+    const backup = await dataService.exportWorkspaceBackup(srcUser);
+    expect(backup.data.avgPositions).toHaveLength(1);
+    expect(backup.data.avgPositions?.[0].ticker).toBe('SPY');
+
+    // Inject one malformed entry alongside valid entry
+    const payloadWithBadEntry = {
+      ...backup,
+      data: {
+        ...backup.data,
+        avgPositions: [
+          ...(backup.data.avgPositions || []),
+          { id: 'bad-1', ticker: '' } as any,
+        ],
+      },
+    };
+
+    const res = await dataService.importWorkspaceBackup(dstUser, payloadWithBadEntry);
+    expect(res.success).toBe(false);
+    expect(res.importedCount).toBe(1);
+    expect(res.errors?.length).toBe(1);
+
+    const restored = await dataService.getAvgPositions(dstUser);
+    expect(restored).toHaveLength(1);
+    expect(restored[0].ticker).toBe('SPY');
+    expect(restored[0].userId).toBe(dstUser);
+  });
+
+  it('migrates guest avg_positions and wipes them on resetWorkspaceData', async () => {
+    const guestId = 'guest-avg-mig';
+    const targetId = 'user-avg-target';
+
+    await dataService.saveAvgPosition(guestId, {
+      id: 'avg-btc-guest',
+      userId: guestId,
+      market: 'usd',
+      assetClass: 'crypto',
+      ticker: 'BTC',
+      entries: [{ id: 'e1', inputMode: 'budget', price: 85000, quantity: 0, budget: 1700 }],
+      includeFees: false,
+      buyFeePct: 0,
+      sellFeePct: 0,
+      createdAt: Date.now(),
+      updatedAt: Date.now(),
+    });
+
+    const mig = await dataService.migrateGuestData(guestId, targetId);
+    expect(mig.success).toBe(true);
+    expect(mig.migratedCount).toBe(1);
+    expect(localStorage.getItem(`superapps_avg_positions_${guestId}`)).toBeNull();
+
+    const targetPositions = await dataService.getAvgPositions(targetId);
+    expect(targetPositions).toHaveLength(1);
+    expect(targetPositions[0].ticker).toBe('BTC');
+
+    await dataService.resetWorkspaceData(targetId);
+    expect(await dataService.getAvgPositions(targetId)).toHaveLength(0);
+  });
+});

@@ -15,7 +15,8 @@ import {
   Check,
   RefreshCw,
   Sparkles,
-  DownloadCloud
+  DownloadCloud,
+  Calculator
 } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
 import { dataService } from '@/services/dataService';
@@ -90,6 +91,7 @@ export const DashboardPage: React.FC = () => {
     { code: '07', title: 'Dropzone File Sharing', desc: 'Upload to Firebase Storage', path: '/dropzone', icon: CloudUpload, color: 'bg-sky-500' },
     { code: '08', title: 'URL Shortlinks', desc: 'Fast redirects & tracking', path: '/shortlinks', icon: Link2, color: 'bg-teal-600' },
     { code: '09', title: 'Media Downloader', desc: 'Universal video & audio saver', path: '/downloader', icon: DownloadCloud, color: 'bg-purple-600' },
+    { code: '10', title: 'Avg Calculator', desc: 'IHSG (Lot) & USD (BTC, SPY, QQQ)', path: '/avg-calculator', icon: Calculator, color: 'bg-cyan-600' },
   ];
 
   return (
